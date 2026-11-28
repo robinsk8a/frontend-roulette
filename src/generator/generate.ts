@@ -1,0 +1,173 @@
+import { dimensionRng, type Rng } from '../lib/prng'
+import {
+  DIMENSIONS,
+  type Brief,
+  type Client,
+  type Data,
+  type Dimension,
+  type Locks,
+  type Personality,
+  type ResolvedOverrides,
+  type Tone,
+  type ToneDimension,
+  type ToneValue,
+  type Twist,
+  type Voice,
+} from './types'
+
+/** All keys a twist may override. A typo in twists.json fails the data test. */
+export const OVERRIDE_KEYS = [
+  'palette.theme',
+  'palette.accentCount',
+  'palette.harmony',
+  'type.strategy',
+  'type.headingCase',
+  'shape.radius',
+  'shape.imagery',
+  'shape.namedStyle',
+  'layout.axis',
+  'layout.archetype',
+] as const
+
+export const TONE_DIMENSIONS: readonly ToneDimension[] = [
+  'funnySerious',
+  'formalCasual',
+  'respectfulIrreverent',
+  'enthusiasticMatterOfFact',
+]
+
+const TONE_VALUES: readonly ToneValue[] = [-1, 0, 1]
+
+/**
+ * Pure: same seed, data and locks in, same Brief out.
+ *
+ * Generation order (dependencies only flow forward):
+ *   twist -> timeBox -> goal -> personality -> client -> voice (derived)
+ * The client's name needs the archetype, so personality comes before client.
+ * Each dimension draws from its own stream, and a locked dimension keeps its
+ * resolved value, so nothing upstream can change it.
+ */
+export function generate(seed: string, data: Data, locks: Locks = {}): Brief {
+  const twist = locks.twist ?? genTwist(dimensionRng(seed, 'twist'), data)
+  const timeBox = locks.timeBox ?? dimensionRng(seed, 'timeBox').weighted(data.timeBoxes, weights(data.timeBoxes))
+  const goal = locks.goal ?? dimensionRng(seed, 'goal').pick(data.goals)
+  const personality = locks.personality ?? genPersonality(dimensionRng(seed, 'personality'), data)
+  const client = locks.client ?? genClient(dimensionRng(seed, 'client'), data, personality)
+  const voice = genVoice(dimensionRng(seed, 'voice'), data, personality, client, goal.label)
+
+  return {
+    seed,
+    dataVersion: data.version,
+    locked: DIMENSIONS.filter((d): d is Dimension => locks[d] !== undefined),
+    twist,
+    timeBox: { id: timeBox.id, label: timeBox.label, minutes: timeBox.minutes, maxSections: timeBox.maxSections },
+    goal: { id: goal.id, label: goal.label },
+    personality,
+    client,
+    voice,
+  }
+}
+
+function weights(items: readonly { weight?: number }[]): number[] {
+  return items.map((i) => i.weight ?? 1)
+}
+
+function genTwist(rng: Rng, data: Data): Twist {
+  const def = rng.weighted(data.twists, weights(data.twists))
+  const overrides: Record<string, string | number> = { ...def.overrides }
+  if (overrides['shape.namedStyle'] === 'roll') {
+    overrides['shape.namedStyle'] = rng.pick(data.namedStyles).id
+  }
+  return { id: def.id, label: def.label, tip: def.tip, overrides: overrides as ResolvedOverrides }
+}
+
+function genPersonality(rng: Rng, data: Data): Personality {
+  const a = rng.pick(data.archetypes)
+  const tone = {} as Tone
+  for (const dim of TONE_DIMENSIONS) tone[dim] = rng.pick(TONE_VALUES)
+
+  // Words that fit every position they specify; fall back to partial fits, then anything.
+  const fits = (w: Data['toneWords'][number], all: boolean) => {
+    const entries = Object.entries(w.fits) as [ToneDimension, ToneValue][]
+    if (entries.length === 0) return false
+    return all ? entries.every(([d, v]) => tone[d] === v) : entries.some(([d, v]) => tone[d] === v)
+  }
+  let pool = data.toneWords.filter((w) => fits(w, true))
+  if (pool.length === 0) pool = data.toneWords.filter((w) => fits(w, false))
+  if (pool.length === 0) pool = data.toneWords
+
+  const count = Math.min(rng.chance(0.5) ? 2 : 1, pool.length)
+  const toneWords: string[] = []
+  const remaining = [...pool]
+  for (let i = 0; i < count; i++) {
+    toneWords.push(remaining.splice(rng.int(remaining.length), 1)[0].word)
+  }
+
+  return { archetype: { id: a.id, label: a.label, drive: a.drive }, tone, toneWords }
+}
+
+function genClient(rng: Rng, data: Data, personality: Personality): Client {
+  const sector = rng.pick(data.sectors)
+  const niche = rng.pick(sector.niches)
+  const scale = rng.pick(data.scales)
+  const audience = `${rng.pick(data.audiences.who)}, ${rng.pick(data.audiences.context)}`
+  const name = genName(rng, data, personality.archetype.id)
+  return { sector: { id: sector.id, label: sector.label }, niche, scale, audience, name }
+}
+
+/** Fill `{token}` placeholders from a parts table, one pick per token. */
+function fillTemplate(template: string, rng: Rng, parts: Record<string, string[]>): string {
+  return template.replace(/\{(\w+)\}/g, (_, token: string) => {
+    const list = parts[token]
+    if (!list || list.length === 0) throw new Error(`No name parts for token {${token}}`)
+    return rng.pick(list)
+  })
+}
+
+function genName(rng: Rng, data: Data, archetypeId: string): string {
+  const archetype = data.archetypes.find((a) => a.id === archetypeId)
+  const patternWeights = data.names.patterns.map(
+    (p) => (p.weight ?? 1) * (archetype?.namePatternWeights?.[p.id] ?? 1),
+  )
+  const blocked = new Set(data.names.blocklist.map((b) => b.toLowerCase()))
+  let name = ''
+  // Retry a few times on the same stream if a name collides with a real brand.
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const pattern = rng.weighted(data.names.patterns, patternWeights)
+    name = fillTemplate(pattern.template, rng, data.names.parts)
+    if (!blocked.has(name.toLowerCase())) return name
+  }
+  throw new Error(`Could not generate a name that avoids the blocklist (last: ${name})`)
+}
+
+/** True when the tone pulls the opposite way from the sector's usual tone on any dimension. */
+export function isToneClash(tone: Tone, usual: Tone): boolean {
+  return TONE_DIMENSIONS.some((d) => tone[d] * usual[d] === -1)
+}
+
+function genVoice(
+  rng: Rng,
+  data: Data,
+  personality: Personality,
+  client: Client,
+  goalLabel: string,
+): Voice {
+  const sector = data.sectors.find((s) => s.id === client.sector.id)
+  if (!sector) throw new Error(`Unknown sector "${client.sector.id}"`)
+  const tone = personality.tone
+
+  // Lead with one non-neutral dimension, chosen at random; all-neutral tones use neutral lines.
+  const active = TONE_DIMENSIONS.filter((d) => tone[d] !== 0)
+  let templates = data.sampleLines.neutral
+  if (active.length > 0) {
+    const dim = active[rng.int(active.length)]
+    templates = data.sampleLines[dim][String(tone[dim]) as '-1' | '1']
+  }
+  const sampleLine = rng
+    .pick(templates)
+    .replaceAll('{name}', client.name)
+    .replaceAll('{niche}', client.niche)
+    .replaceAll('{goal}', goalLabel.toLowerCase())
+
+  return { usualTone: sector.usualTone, toneClash: isToneClash(tone, sector.usualTone), sampleLine }
+}

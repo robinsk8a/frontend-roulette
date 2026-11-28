@@ -6,8 +6,9 @@ Personal web app that spins a random frontend design brief (client, goal, tone, 
 - **pnpm only** (`pnpm install`, `pnpm dlx`, `pnpm run`). No `package-lock.json`.
 - **Never `Math.random()`.** All randomness comes from the seeded PRNG. The only exception is creating a new seed for "Spin", which uses `crypto.getRandomValues`.
 - **Generator is pure** (seed + locks in, Brief out). Views only read the Brief.
-- **Generation order:** twist + time box → client + goal → archetype + tone → palette, type, shape → layout. Dependencies only flow forward.
-- **Locks pin resolved values** (stored in the URL), not just sub-seeds.
+- **Generation order:** twist → time box → goal → personality (archetype + tone) → client (name needs the archetype) → voice (derived: tone clash, sample line) → palette, type, shape → layout. Dependencies only flow forward. Code: `src/generator/generate.ts`.
+- **Locks pin resolved values** (`?lock=` in the URL, `src/lib/locks.ts`), not just sub-seeds. Voice is derived and never locked.
+- Twist `overrides` keys are a typed contract (`OVERRIDE_KEYS`); add a key there and in `ResolvedOverrides` before using it in `twists.json`.
 - **Log stores seed + locks + brief snapshot.** `dataVersion` is a stamp only; old data files are not kept.
 - English only. No backend, no AI calls, no code export.
 - Keep it small: no state library, no router. The URL is the state.
