@@ -1,0 +1,27 @@
+{
+  "dataVersion": "1",
+  "namedStyles": [
+    { "id": "neobrutalism", "name": "Neobrutalism", "traits": "High contrast, blocky layouts, bold colors, thick borders, unpolished elements" },
+    { "id": "claymorphism", "name": "Claymorphism", "traits": "Inflated clay-like parts, pastel colors, large radii, soft shading" },
+    { "id": "flat", "name": "Flat design", "traits": "Simple, clear, bright; no depth effects" },
+    { "id": "swiss", "name": "Swiss / International", "traits": "Strict grid, sans-serif type, asymmetric layouts" },
+    { "id": "skeuomorphism", "name": "Skeuomorphism", "traits": "Interface imitating physical objects: textures, shadows, real-world metaphors" }
+  ],
+  "twists": [
+    { "id": "css-only", "label": "CSS only, no JavaScript", "weight": 1, "overrides": {}, "tip": "Reach for :has(), :target, <details>, popover and scroll-snap before any script." },
+    { "id": "no-images", "label": "No images", "weight": 1, "overrides": { "shape.imagery": "type-only" }, "tip": "Carry the page with type, color, CSS shapes and inline SVG." },
+    { "id": "max-3-colors", "label": "Max 3 colors: background, text and one accent", "weight": 1, "overrides": { "palette.accentCount": 1 }, "tip": "Build surfaces and borders as tints of those three, not new hues." },
+    { "id": "one-font", "label": "One font only", "weight": 1, "overrides": { "type.strategy": "single" }, "tip": "Create hierarchy with size, weight and case alone." },
+    { "id": "dark-only", "label": "Dark mode only", "weight": 1, "overrides": { "palette.theme": "dark" }, "tip": "Set color-scheme: dark so native controls match." },
+    { "id": "keyboard-first", "label": "Keyboard-first: everything works without a mouse", "weight": 1, "overrides": {}, "tip": "Use :focus-visible, a skip link and a logical tab order; test with Tab only." },
+    { "id": "one-micro-interaction", "label": "One micro-interaction required", "weight": 1, "overrides": {}, "tip": "Pick one moment (button press, toggle, hover) and make it feel great; respect prefers-reduced-motion." },
+    { "id": "no-radius", "label": "No border-radius", "weight": 1, "overrides": { "shape.radius": "sharp" }, "tip": "Use borders, rules and spacing for softness or hierarchy instead." },
+    { "id": "centered", "label": "Everything centered", "weight": 1, "overrides": { "layout.axis": "center" }, "tip": "Make rhythm come from spacing and scale, since alignment can't." },
+    { "id": "one-scroll-animation", "label": "Exactly one scroll-driven animation", "weight": 1, "overrides": {}, "tip": "Try animation-timeline: scroll() or view() before using JavaScript." },
+    { "id": "all-caps", "label": "All text in caps", "weight": 1, "overrides": { "type.headingCase": "upper" }, "tip": "Add letter-spacing and keep lines short; caps hurt long reading." },
+    { "id": "print-stylesheet", "label": "Print stylesheet included", "weight": 1, "overrides": {}, "tip": "Use @media print: drop nav and backgrounds, show link URLs." },
+    { "id": "404-home", "label": "A 404 page as the home page", "weight": 1, "overrides": { "layout.archetype": "single-screen" }, "tip": "Make the lost visitor the story; give one clear way out." },
+    { "id": "named-style", "label": "Named visual style", "weight": 1, "overrides": { "shape.namedStyle": "roll" }, "tip": "Follow the style's traits strictly; it replaces the shape primitives." },
+    { "id": "monochrome", "label": "Monochrome palette", "weight": 1, "overrides": { "palette.harmony": "monochromatic" }, "tip": "Get depth from lightness and chroma steps only." }
+  ]
+}
