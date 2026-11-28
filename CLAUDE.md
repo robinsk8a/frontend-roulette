@@ -1,0 +1,22 @@
+# Frontend Roulette
+
+Personal web app that spins a random frontend design brief (client, goal, tone, palette, fonts, shape, procedural wireframe, twist, time box) as an initial guideline for a small project. Spins are unlimited; today's date is only the default seed. Specs: `docs/` (Requirements + Research). Build in milestones M1–M5, **one step at a time**: finish, show, wait for the go-ahead.
+
+## Rules
+- **pnpm only** (`pnpm install`, `pnpm dlx`, `pnpm run`). No `package-lock.json`.
+- **Never `Math.random()`.** All randomness comes from the seeded PRNG. The only exception is creating a new seed for "Spin", which uses `crypto.getRandomValues`.
+- **Generator is pure** (seed + locks in, Brief out). Views only read the Brief.
+- **Generation order:** twist + time box → client + goal → archetype + tone → palette, type, shape → layout. Dependencies only flow forward.
+- **Locks pin resolved values** (stored in the URL), not just sub-seeds.
+- **Log stores seed + locks + brief snapshot.** `dataVersion` is a stamp only; old data files are not kept.
+- English only. No backend, no AI calls, no code export.
+- Keep it small: no state library, no router. The URL is the state.
+
+## Best practices
+- **Baseline target:** Baseline Widely available. Do not enable volatile or origin-trial features.
+- Use the `modern-web-guidance` skill (`.agents/skills/`) before hand-rolling browser behavior; prefer native HTML/CSS (`<dialog>`, `popover`, `oklch()`, `:focus-visible`).
+- React: follow react.dev (derive state, effects only for external systems, stable keys).
+- The app itself must meet WCAG 2.2 AA.
+
+## Commands
+- `pnpm dev` (port 5173, strict), `pnpm build`, `pnpm preview` (port 4173), `pnpm lint` (oxlint).
