@@ -1,0 +1,48 @@
+import type { Brief } from '../generator/types'
+import { describeTone, poleLabel, spectrumName, TONE_ORDER } from './tone'
+
+/** A readable brief to drop into a new project's repo. `link` reopens it in the app. */
+export function briefToMarkdown(brief: Brief, link: string): string {
+  const { client, goal, personality, twist, timeBox, voice } = brief
+  const lines: string[] = [
+    `# ${client.name}: ${client.niche}`,
+    '',
+    '> Fictional client, made up for practice. Not a real business.',
+    '',
+    `- **Time box:** ${timeBox.label}`,
+    `- **Seed:** \`${brief.seed}\` (data version ${brief.dataVersion})`,
+    `- **Link:** ${link}`,
+    '',
+    '## Client',
+    '',
+    `- **Sector:** ${client.sector.label}`,
+    `- **Business:** ${client.niche}`,
+    `- **Scale:** ${client.scale}`,
+    `- **Audience:** ${client.audience}`,
+    '',
+    '## Site goal',
+    '',
+    goal.label,
+    '',
+    '## Personality and tone',
+    '',
+    `- **Archetype:** ${personality.archetype.label} (${personality.archetype.drive})`,
+    `- **Tone words:** ${personality.toneWords.join(', ')}`,
+    ...TONE_ORDER.map((d) => `- **${spectrumName(d)}:** ${poleLabel(d, personality.tone[d])}`),
+    '',
+    `> ${voice.sampleLine}`,
+    '',
+  ]
+  if (voice.toneClash) {
+    lines.push(
+      `**Deliberate twist:** this tone (${describeTone(personality.tone)}) fights what a ${client.sector.label.toLowerCase()} brand would normally sound like (${describeTone(voice.usualTone)}).`,
+      '',
+    )
+  }
+  lines.push('## Twist', '', `**${twist.label}**`, '', `Tip: ${twist.tip}`, '')
+  const overrides = Object.entries(twist.overrides)
+  if (overrides.length > 0) {
+    lines.push('Constraints this twist sets:', '', ...overrides.map(([k, v]) => `- \`${k}\`: ${v}`), '')
+  }
+  return lines.join('\n')
+}

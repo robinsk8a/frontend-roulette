@@ -26,6 +26,13 @@ export function seedFromSearch(search: string, now: Date = new Date()): string {
   return value ? value : todaySeed(now)
 }
 
+/** Same query string with the seed replaced (other params, such as locks, are kept). */
+export function withSeed(search: string, seed: string): string {
+  const params = new URLSearchParams(search)
+  params.set(SEED_PARAM, seed)
+  return `?${params.toString()}`
+}
+
 /** Query string that reproduces a seed. */
 export function searchForSeed(seed: string): string {
   const params = new URLSearchParams()
