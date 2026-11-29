@@ -1,0 +1,29 @@
+{
+  "version": "1",
+  "goals": [
+    { "id": "sell", "label": "Sell" },
+    { "id": "leads", "label": "Generate leads" },
+    { "id": "showcase", "label": "Showcase work" },
+    { "id": "inform", "label": "Inform" },
+    { "id": "cause", "label": "Support a cause" },
+    { "id": "signup", "label": "Sign up" },
+    { "id": "event", "label": "Register for an event" }
+  ],
+  "timeBoxes": [
+    { "id": "45m", "label": "45 min", "minutes": 45, "maxSections": 3, "weight": 1 },
+    { "id": "90m", "label": "90 min", "minutes": 90, "maxSections": 5, "weight": 1.5 },
+    { "id": "3h", "label": "3 h", "minutes": 180, "maxSections": 10, "weight": 1 }
+  ],
+  "scales": ["solo", "local", "regional", "national", "global"],
+  "audiences": {
+    "who": [
+      "first-time buyers", "specialists", "busy parents", "students", "retirees", "small-business owners",
+      "hobbyists", "local residents", "tourists", "journalists", "professionals changing careers", "long-time loyal customers"
+    ],
+    "context": [
+      "on mobile, in a hurry", "comparing options", "browsing at night", "arriving from a friend's recommendation",
+      "who distrust marketing", "who have never heard of the brand", "on a slow connection", "reading carefully before deciding",
+      "ready to buy today", "looking for reassurance", "who are skeptical", "who expect something different"
+    ]
+  }
+}

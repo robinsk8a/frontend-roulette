@@ -140,9 +140,12 @@ function genName(rng: Rng, data: Data, archetypeId: string): string {
   throw new Error(`Could not generate a name that avoids the blocklist (last: ${name})`)
 }
 
-/** True when the tone pulls the opposite way from the sector's usual tone on any dimension. */
+/** Opposing dimensions needed to call a tone a clash. One is normal variation (~70% of spins); two is a real fight. */
+export const CLASH_THRESHOLD = 2
+
+/** True when the tone pulls the opposite way from the sector's usual tone on at least two dimensions. */
 export function isToneClash(tone: Tone, usual: Tone): boolean {
-  return TONE_DIMENSIONS.some((d) => tone[d] * usual[d] === -1)
+  return TONE_DIMENSIONS.filter((d) => tone[d] * usual[d] === -1).length >= CLASH_THRESHOLD
 }
 
 function genVoice(

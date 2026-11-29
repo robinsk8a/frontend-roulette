@@ -1,0 +1,282 @@
+[
+  {
+    "id": "agriculture",
+    "label": "Agriculture, forestry and fishing",
+    "usualTone": {
+      "funnySerious": 0,
+      "formalCasual": 1,
+      "respectfulIrreverent": -1,
+      "enthusiasticMatterOfFact": 0
+    },
+    "niches": [
+      "beekeeping co-op",
+      "urban vertical farm"
+    ]
+  },
+  {
+    "id": "mining",
+    "label": "Mining and quarrying",
+    "usualTone": {
+      "funnySerious": 1,
+      "formalCasual": -1,
+      "respectfulIrreverent": -1,
+      "enthusiasticMatterOfFact": 1
+    },
+    "niches": [
+      "sea-salt harvesting cooperative",
+      "small-batch clay supplier for potters"
+    ]
+  },
+  {
+    "id": "utilities",
+    "label": "Utilities",
+    "usualTone": {
+      "funnySerious": 1,
+      "formalCasual": -1,
+      "respectfulIrreverent": -1,
+      "enthusiasticMatterOfFact": 1
+    },
+    "niches": [
+      "community solar cooperative",
+      "municipal water-saving program"
+    ]
+  },
+  {
+    "id": "construction",
+    "label": "Construction",
+    "usualTone": {
+      "funnySerious": 1,
+      "formalCasual": 0,
+      "respectfulIrreverent": -1,
+      "enthusiasticMatterOfFact": 1
+    },
+    "niches": [
+      "timber-frame home builder",
+      "historic building restoration firm"
+    ]
+  },
+  {
+    "id": "manufacturing",
+    "label": "Manufacturing",
+    "usualTone": {
+      "funnySerious": 1,
+      "formalCasual": 0,
+      "respectfulIrreverent": -1,
+      "enthusiasticMatterOfFact": 1
+    },
+    "niches": [
+      "small-batch hot sauce maker",
+      "custom bicycle frame builder"
+    ]
+  },
+  {
+    "id": "wholesale",
+    "label": "Wholesale trade",
+    "usualTone": {
+      "funnySerious": 1,
+      "formalCasual": -1,
+      "respectfulIrreverent": -1,
+      "enthusiasticMatterOfFact": 1
+    },
+    "niches": [
+      "specialty coffee importer",
+      "organic fabric wholesaler"
+    ]
+  },
+  {
+    "id": "retail",
+    "label": "Retail",
+    "usualTone": {
+      "funnySerious": 0,
+      "formalCasual": 1,
+      "respectfulIrreverent": 0,
+      "enthusiasticMatterOfFact": -1
+    },
+    "niches": [
+      "independent bookshop",
+      "vintage synthesizer store"
+    ]
+  },
+  {
+    "id": "transport",
+    "label": "Transportation and warehousing",
+    "usualTone": {
+      "funnySerious": 1,
+      "formalCasual": -1,
+      "respectfulIrreverent": -1,
+      "enthusiasticMatterOfFact": 1
+    },
+    "niches": [
+      "bike courier collective",
+      "regional night-train operator"
+    ]
+  },
+  {
+    "id": "information",
+    "label": "Information and media",
+    "usualTone": {
+      "funnySerious": 0,
+      "formalCasual": 1,
+      "respectfulIrreverent": 0,
+      "enthusiasticMatterOfFact": 0
+    },
+    "niches": [
+      "independent podcast network",
+      "local news newsletter"
+    ]
+  },
+  {
+    "id": "finance",
+    "label": "Finance and insurance",
+    "usualTone": {
+      "funnySerious": 1,
+      "formalCasual": -1,
+      "respectfulIrreverent": -1,
+      "enthusiasticMatterOfFact": 1
+    },
+    "niches": [
+      "credit union for freelancers",
+      "pet insurance provider"
+    ]
+  },
+  {
+    "id": "real-estate",
+    "label": "Real estate and rental",
+    "usualTone": {
+      "funnySerious": 1,
+      "formalCasual": -1,
+      "respectfulIrreverent": -1,
+      "enthusiasticMatterOfFact": -1
+    },
+    "niches": [
+      "co-living space operator",
+      "cabin rental collection"
+    ]
+  },
+  {
+    "id": "professional",
+    "label": "Professional and technical services",
+    "usualTone": {
+      "funnySerious": 1,
+      "formalCasual": -1,
+      "respectfulIrreverent": -1,
+      "enthusiasticMatterOfFact": 1
+    },
+    "niches": [
+      "boutique architecture studio",
+      "climate data consultancy"
+    ]
+  },
+  {
+    "id": "management",
+    "label": "Management of companies",
+    "usualTone": {
+      "funnySerious": 1,
+      "formalCasual": -1,
+      "respectfulIrreverent": -1,
+      "enthusiasticMatterOfFact": 1
+    },
+    "niches": [
+      "startup studio",
+      "community investment fund"
+    ]
+  },
+  {
+    "id": "support",
+    "label": "Administrative and support services",
+    "usualTone": {
+      "funnySerious": 1,
+      "formalCasual": 0,
+      "respectfulIrreverent": -1,
+      "enthusiasticMatterOfFact": 1
+    },
+    "niches": [
+      "office plant care service",
+      "recycling and upcycling service"
+    ]
+  },
+  {
+    "id": "education",
+    "label": "Educational services",
+    "usualTone": {
+      "funnySerious": 0,
+      "formalCasual": 0,
+      "respectfulIrreverent": -1,
+      "enthusiasticMatterOfFact": -1
+    },
+    "niches": [
+      "adult language school",
+      "kids coding club"
+    ]
+  },
+  {
+    "id": "health",
+    "label": "Health care and social assistance",
+    "usualTone": {
+      "funnySerious": 1,
+      "formalCasual": -1,
+      "respectfulIrreverent": -1,
+      "enthusiasticMatterOfFact": 1
+    },
+    "niches": [
+      "family dental clinic",
+      "physiotherapy studio"
+    ]
+  },
+  {
+    "id": "arts",
+    "label": "Arts, entertainment and recreation",
+    "usualTone": {
+      "funnySerious": -1,
+      "formalCasual": 1,
+      "respectfulIrreverent": 1,
+      "enthusiasticMatterOfFact": -1
+    },
+    "niches": [
+      "independent film festival",
+      "ceramics studio"
+    ]
+  },
+  {
+    "id": "food",
+    "label": "Accommodation and food service",
+    "usualTone": {
+      "funnySerious": -1,
+      "formalCasual": 1,
+      "respectfulIrreverent": 0,
+      "enthusiasticMatterOfFact": -1
+    },
+    "niches": [
+      "neighborhood bakery",
+      "design-led boutique hotel"
+    ]
+  },
+  {
+    "id": "other",
+    "label": "Other services",
+    "usualTone": {
+      "funnySerious": 0,
+      "formalCasual": 1,
+      "respectfulIrreverent": -1,
+      "enthusiasticMatterOfFact": 0
+    },
+    "niches": [
+      "repair café",
+      "mobile bike repair service"
+    ]
+  },
+  {
+    "id": "public",
+    "label": "Public administration",
+    "usualTone": {
+      "funnySerious": 1,
+      "formalCasual": -1,
+      "respectfulIrreverent": -1,
+      "enthusiasticMatterOfFact": 1
+    },
+    "niches": [
+      "public library system",
+      "town open-data portal"
+    ]
+  }
+]

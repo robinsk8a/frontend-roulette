@@ -114,8 +114,10 @@ describe('tone clash', () => {
     enthusiasticMatterOfFact: d,
   })
 
-  it('flags only opposite positions, not neutral ones', () => {
-    expect(isToneClash(t(-1, 0, 0, 0), t(1, 0, 0, 0))).toBe(true)
+  it('flags two or more opposite positions, not neutral ones or a single mismatch', () => {
+    expect(isToneClash(t(-1, 0, 0, 0), t(1, 0, 0, 0))).toBe(false)
+    expect(isToneClash(t(-1, 1, 0, 0), t(1, -1, 0, 0))).toBe(true)
+    expect(isToneClash(t(-1, 1, 1, 1), t(1, -1, -1, -1))).toBe(true)
     expect(isToneClash(t(0, 0, 0, 0), t(1, 1, 1, 1))).toBe(false)
     expect(isToneClash(t(1, 1, 1, 1), t(1, 1, 1, 1))).toBe(false)
     expect(isToneClash(t(1, 1, 1, 1), t(0, 0, 0, 0))).toBe(false)

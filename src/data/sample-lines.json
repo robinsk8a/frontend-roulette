@@ -1,0 +1,55 @@
+{
+  "neutral": [
+    "Welcome to {name}, the {niche}.",
+    "{name}: the {niche}.",
+    "{name} — the {niche}, online."
+  ],
+  "funnySerious": {
+    "-1": [
+      "{name}, the {niche} that takes everything seriously except itself.",
+      "{name}: the {niche} with a sense of humor.",
+      "{name} — the {niche} your friends will be jealous of."
+    ],
+    "1": [
+      "{name}, the {niche} you can trust.",
+      "Dedicated, professional {niche}. {name}.",
+      "{name}: precision and care, from your {niche}."
+    ]
+  },
+  "formalCasual": {
+    "-1": [
+      "{name} is pleased to welcome you.",
+      "{name} — the {niche} of distinction.",
+      "{name} extends a warm and respectful welcome."
+    ],
+    "1": [
+      "Hey, welcome to {name}, the {niche} next door.",
+      "{name}: the {niche}, no fuss.",
+      "So you found us. Hi, we're {name}."
+    ]
+  },
+  "respectfulIrreverent": {
+    "-1": [
+      "{name}, the {niche} that puts you first.",
+      "Thank you for visiting {name}.",
+      "{name} treats every visitor with care."
+    ],
+    "1": [
+      "{name}, the {niche} that ignores the rulebook.",
+      "Every other {niche} plays it safe. {name} doesn't.",
+      "{name} — the {niche} your parents won't get."
+    ]
+  },
+  "enthusiasticMatterOfFact": {
+    "-1": [
+      "Welcome to {name} — the {niche} you've been waiting for!",
+      "{name} is here, and the {niche} will never be the same!",
+      "Say hello to {name}, the best {niche} around!"
+    ],
+    "1": [
+      "{name}. The {niche}.",
+      "{name} runs the {niche}. Details below.",
+      "{name}, the {niche}, in plain terms."
+    ]
+  }
+}
