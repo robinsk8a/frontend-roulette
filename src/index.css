@@ -40,7 +40,7 @@ body {
 }
 
 #root {
-  max-inline-size: 48rem;
+  max-inline-size: 70rem;
   margin-inline: auto;
   padding: 1.5rem 1rem 4rem;
 }
