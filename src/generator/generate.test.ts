@@ -171,6 +171,6 @@ describe('locks in the URL', () => {
   })
 
   it('knows every lockable dimension', () => {
-    expect([...DIMENSIONS]).toEqual(['twist', 'timeBox', 'goal', 'personality', 'client'])
+    expect([...DIMENSIONS]).toEqual(['twist', 'timeBox', 'goal', 'personality', 'client', 'palette'])
   })
 })

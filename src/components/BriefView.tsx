@@ -1,4 +1,5 @@
 import type { Brief } from '../generator/types'
+import { PaletteView } from './PaletteView'
 import { describeTone, poleLabel, spectrumName, TONE_ORDER } from '../lib/tone'
 
 /** Reads a Brief and shows it. Makes no decisions of its own. */
@@ -61,6 +62,8 @@ export function BriefView({ brief }: { brief: Brief }) {
           </p>
         )}
       </section>
+
+      <PaletteView palette={brief.palette} />
 
       <section aria-labelledby="h-twist">
         <h3 id="h-twist">Twist</h3>

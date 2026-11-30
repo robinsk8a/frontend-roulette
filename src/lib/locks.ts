@@ -49,6 +49,12 @@ const validators: Record<Dimension, (v: unknown) => boolean> = {
     isString(v.scale) &&
     isString(v.audience) &&
     isString(v.name),
+  palette: (v) =>
+    isObject(v) &&
+    typeof v.baseHue === 'number' &&
+    Array.isArray(v.roles) &&
+    v.roles.every((r) => isObject(r) && isString(r.role) && isString(r.hex) && isString(r.css) && isObject(r.oklch)) &&
+    Array.isArray(v.contrast),
 }
 
 export function encodeLocks(locks: Locks): string {

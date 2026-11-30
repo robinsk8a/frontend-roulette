@@ -1,7 +1,7 @@
 /**
  * Types for the Brief (generator output) and the Data it is generated from.
- * Only the M1 text dimensions exist so far. Palette, type, shape and layout
- * join in M2/M3 and will read `twist.overrides`.
+ * Text dimensions (M1) and palette (M2) exist so far. Type, shape and layout
+ * join later and will read `twist.overrides`.
  */
 
 // ---------- Brief ----------
@@ -80,8 +80,67 @@ export interface Voice {
   sampleLine: string
 }
 
+// ---------- Palette ----------
+
+export type Harmony =
+  | 'monochromatic'
+  | 'analogous'
+  | 'complementary'
+  | 'split-complementary'
+  | 'triadic'
+  | 'tetradic'
+export type ChromaLevel = 'muted' | 'balanced' | 'vivid'
+export type PaletteTheme = 'light' | 'dark' | 'mid'
+export type NeutralTemp = 'warm' | 'cool' | 'pure'
+export type PaletteRole =
+  | 'background'
+  | 'surface'
+  | 'text'
+  | 'mutedText'
+  | 'primary'
+  | 'accent'
+  | 'accent2'
+  | 'accent3'
+  | 'border'
+
+export interface Oklch {
+  l: number
+  c: number
+  h: number
+}
+
+/** A final, gamut-mapped sRGB color. `oklch` and `css` are read back from the hex. */
+export interface PaletteColor {
+  role: PaletteRole
+  hex: string
+  oklch: Oklch
+  css: string
+}
+
+/** WCAG 2 contrast of a role pair, measured on the final sRGB values. */
+export interface ContrastPair {
+  foreground: PaletteRole
+  background: PaletteRole
+  ratio: number
+  /** Passes 4.5:1 (AA for normal text). */
+  aa: boolean
+  /** Passes 3:1 (AA for large text and UI parts). */
+  large: boolean
+}
+
+export interface Palette {
+  harmony: Harmony
+  baseHue: number
+  chroma: ChromaLevel
+  theme: PaletteTheme
+  neutral: NeutralTemp
+  accentCount: number
+  roles: PaletteColor[]
+  contrast: ContrastPair[]
+}
+
 /** Dimensions that can be locked, in generation order. */
-export const DIMENSIONS = ['twist', 'timeBox', 'goal', 'personality', 'client'] as const
+export const DIMENSIONS = ['twist', 'timeBox', 'goal', 'personality', 'client', 'palette'] as const
 export type Dimension = (typeof DIMENSIONS)[number]
 
 export interface Brief {
@@ -95,6 +154,7 @@ export interface Brief {
   personality: Personality
   client: Client
   voice: Voice
+  palette: Palette
 }
 
 /** Resolved values to hold fixed while the rest is re-rolled. */
@@ -104,6 +164,7 @@ export type Locks = {
   goal?: Labeled
   personality?: Personality
   client?: Client
+  palette?: Palette
 }
 
 // ---------- Data ----------

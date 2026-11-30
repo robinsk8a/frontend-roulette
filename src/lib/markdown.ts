@@ -1,4 +1,5 @@
 import type { Brief } from '../generator/types'
+import { contrastVerdict } from './contrast'
 import { describeTone, poleLabel, spectrumName, TONE_ORDER } from './tone'
 
 /** A readable brief to drop into a new project's repo. `link` reopens it in the app. */
@@ -39,6 +40,24 @@ export function briefToMarkdown(brief: Brief, link: string): string {
       '',
     )
   }
+  lines.push(
+    '## Palette',
+    '',
+    `${brief.palette.harmony} · ${brief.palette.chroma} · ${brief.palette.theme} theme · ${brief.palette.neutral} neutrals · base hue ${brief.palette.baseHue}°`,
+    '',
+    '| Role | Hex | OKLCH | Contrast on background |',
+    '| --- | --- | --- | --- |',
+    ...brief.palette.roles.map((r) => {
+      const c = brief.palette.contrast.find((p) => p.foreground === r.role && p.background === 'background')
+      return `| ${r.role} | \`${r.hex}\` | \`${r.css}\` | ${c ? `${c.ratio}:1 (${contrastVerdict(c)})` : 'n/a'} |`
+    }),
+    '',
+    '- Text on surface: ' + (() => {
+      const c = brief.palette.contrast.find((p) => p.foreground === 'text' && p.background === 'surface')
+      return c ? `${c.ratio}:1 (${contrastVerdict(c)})` : 'n/a'
+    })(),
+    '',
+  )
   lines.push('## Twist', '', `**${twist.label}**`, '', `Tip: ${twist.tip}`, '')
   const overrides = Object.entries(twist.overrides)
   if (overrides.length > 0) {
