@@ -187,6 +187,8 @@ input[type='text'] {
 
 .brief {
   display: grid;
+  /* minmax(0, 1fr): a wide child (the wireframe) must scroll inside its box, not stretch the column. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 
@@ -396,6 +398,8 @@ dd {
 /* ---- Wireframe ---- */
 
 .wireframe-scroll {
+  min-inline-size: 0;
+  max-inline-size: 100%;
   overflow: auto;
   max-block-size: 80vh;
   margin-block: 1rem;
