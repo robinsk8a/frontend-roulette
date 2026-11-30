@@ -1,9 +1,13 @@
 import { lazy, Suspense, useMemo } from 'react'
 import { BriefView } from './components/BriefView'
 import { CopyButton } from './components/CopyButton'
+import { LockControls } from './components/LockControls'
 import { data } from './data'
 import { generate } from './generator/generate'
-import { locksFromSearch } from './lib/locks'
+import { downloadText, exportFileName } from './lib/download'
+import { serializeWireframe } from './lib/exportSvg'
+import { toggleLock } from './lib/lockActions'
+import { locksFromSearch, setLocksParam } from './lib/locks'
 import { briefToMarkdown } from './lib/markdown'
 import { randomSeed, seedFromSearch, withSeed } from './lib/seed'
 import { navigate, useSearch } from './lib/useSearch'
@@ -25,6 +29,22 @@ export default function App() {
   function applySeed(formData: FormData) {
     const typed = String(formData.get('seed') ?? '').trim()
     if (typed && typed !== brief.seed) navigate(withSeed(search, typed))
+  }
+
+  /** Lock changes keep the current seed in the URL, so the link reproduces exactly what is on screen. */
+  function setLocks(next: ReturnType<typeof locksFromSearch>) {
+    const params = new URLSearchParams(search)
+    params.set('seed', brief.seed)
+    setLocksParam(params, next)
+    navigate(`?${params.toString()}`)
+  }
+  const toggle = (dim: Parameters<typeof toggleLock>[2]) => setLocks(toggleLock(brief, locksFromSearch(search), dim))
+
+  const downloadJson = () =>
+    downloadText(exportFileName(brief.seed, 'json'), `${JSON.stringify(brief, null, 2)}\n`, 'application/json')
+  const downloadSvg = () => {
+    const svg = document.querySelector<SVGSVGElement>('svg.wireframe:not(.compact)')
+    if (svg) downloadText(exportFileName(brief.seed, 'svg'), serializeWireframe(svg), 'image/svg+xml')
   }
 
   const link = () => `${window.location.origin}${window.location.pathname}${withSeed(search, brief.seed)}`
@@ -61,7 +81,15 @@ export default function App() {
             </button>
           </form>
           <CopyButton getText={() => briefToMarkdown(brief, link())}>Copy as Markdown</CopyButton>
+          <button type="button" className="button" onClick={downloadJson}>
+            Download JSON
+          </button>
+          <button type="button" className="button" onClick={downloadSvg}>
+            Download SVG
+          </button>
         </div>
+
+        <LockControls brief={brief} onToggle={toggle} onClear={() => setLocks({})} />
 
         {/* Announces each new brief to screen readers. */}
         <p className="visually-hidden" role="status">

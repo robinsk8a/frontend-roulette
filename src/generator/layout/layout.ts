@@ -40,7 +40,7 @@ export interface LayoutInput {
   overrides: ResolvedOverrides
 }
 
-export function genLayout(rng: Rng, data: LayoutData, input: LayoutInput): Layout {
+export function genLayout(rng: Rng, data: LayoutData, input: LayoutInput): Omit<Layout, 'recipe'> {
   const { goal, timeBox, overrides } = input
   const sectionDef = (id: string) => {
     const def = data.sections.find((s) => s.id === id)
@@ -191,6 +191,7 @@ export function genLayout(rng: Rng, data: LayoutData, input: LayoutInput): Layou
   }
 
   return {
+    timeBox,
     archetype: { id: archetype.id, label: archetype.label },
     grid: gridSpec,
     gridLabel: gridLabel(gridSpec),

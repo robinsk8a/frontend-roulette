@@ -30,6 +30,9 @@ const isTone = (v: unknown): boolean =>
     (k) => v[k] === -1 || v[k] === 0 || v[k] === 1,
   )
 
+const isRecipe = (v: unknown): boolean =>
+  isObject(v) && isString(v.seed) && isLabeled(v.goal) && isLabeled(v.timeBox) && isObject(v.overrides)
+
 /** Shallow shape checks per dimension (enough to keep the generator and views safe). */
 const validators: Record<Dimension, (v: unknown) => boolean> = {
   twist: (v) => isLabeled(v) && isObject(v) && isString(v.tip) && isObject(v.overrides),
@@ -66,11 +69,12 @@ const validators: Record<Dimension, (v: unknown) => boolean> = {
   shape: (v) => isObject(v) && isString(v.radius) && isString(v.border) && isString(v.depth),
   layout: (v) =>
     isObject(v) &&
-    isObject(v.archetype) &&
-    isObject(v.grid) &&
-    Array.isArray(v.sections) &&
-    v.sections.every((s) => isObject(s) && Array.isArray(s.regions) && isObject(s.rect)) &&
-    typeof v.height === 'number',
+    (isRecipe(v.recipe) ||
+      (isObject(v.archetype) &&
+        isObject(v.grid) &&
+        Array.isArray(v.sections) &&
+        v.sections.every((s) => isObject(s) && Array.isArray(s.regions) && isObject(s.rect)) &&
+        typeof v.height === 'number')),
 }
 
 export function encodeLocks(locks: Locks): string {

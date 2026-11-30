@@ -10,7 +10,8 @@ const OPERATOR_LABELS: Record<string, string> = {
 
 /** Shape language and the procedural wireframe. */
 export function LayoutView({ brief }: { brief: Brief }) {
-  const { layout, shape, timeBox } = brief
+  const { layout, shape } = brief
+  const timeBox = layout.timeBox
   const content = layout.sections.filter((s) => s.type !== 'nav' && s.type !== 'footer')
   const stretch = content.filter((s) => s.stretch).length
 

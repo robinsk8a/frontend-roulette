@@ -262,7 +262,18 @@ export interface GridSpec {
   tracks: number[]
 }
 
+/** Everything needed to regenerate a layout exactly, so a layout lock stays tiny in the URL. */
+export interface LayoutRecipe {
+  seed: string
+  goal: Labeled
+  timeBox: TimeBox
+  overrides: ResolvedOverrides
+}
+
 export interface Layout {
+  /** The time box this layout was generated for (its stretch flags depend on it). */
+  timeBox: TimeBox
+  recipe: LayoutRecipe
   archetype: { id: string; label: string }
   grid: GridSpec
   /** Short human label, e.g. "7-column asymmetric, 1:2, wide margins, left axis". */
@@ -315,7 +326,8 @@ export type Locks = {
   palette?: Palette
   type?: TypeChoice
   shape?: ShapeChoice
-  layout?: Layout
+  /** Either a full layout, or just its recipe (what the URL carries). */
+  layout?: Layout | { recipe: LayoutRecipe }
 }
 
 // ---------- Data ----------

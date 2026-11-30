@@ -151,7 +151,7 @@ input[type='text'] {
 }
 
 .copy-status {
-  min-inline-size: 5rem;
+  min-inline-size: 4.5rem;
   font-weight: 600;
 }
 
@@ -577,4 +577,39 @@ dd {
 
 .report.fail {
   border-inline-start: 6px dashed var(--text);
+}
+
+/* ---- Locks ---- */
+
+.locks {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.locks legend {
+  padding-inline: 0.25rem;
+  font-weight: 600;
+}
+
+.lock-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+
+.lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  cursor: pointer;
+}
+
+.lock input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  accent-color: var(--accent);
 }

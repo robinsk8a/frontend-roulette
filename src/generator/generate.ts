@@ -9,9 +9,12 @@ import {
   type Client,
   type Data,
   type Dimension,
+  type Layout,
+  type LayoutRecipe,
   type Locks,
   type Personality,
   type ResolvedOverrides,
+  type TimeBox,
   type Tone,
   type ToneDimension,
   type ToneValue,
@@ -53,7 +56,13 @@ const TONE_VALUES: readonly ToneValue[] = [-1, 0, 1]
  */
 export function generate(seed: string, data: Data, locks: Locks = {}): Brief {
   const twist = locks.twist ?? genTwist(dimensionRng(seed, 'twist'), data)
-  const timeBox = locks.timeBox ?? dimensionRng(seed, 'timeBox').weighted(data.timeBoxes, weights(data.timeBoxes))
+  const drawnTimeBox = locks.timeBox ?? dimensionRng(seed, 'timeBox').weighted(data.timeBoxes, weights(data.timeBoxes))
+  const timeBox: TimeBox = {
+    id: drawnTimeBox.id,
+    label: drawnTimeBox.label,
+    minutes: drawnTimeBox.minutes,
+    maxSections: drawnTimeBox.maxSections,
+  }
   const goal = locks.goal ?? dimensionRng(seed, 'goal').pick(data.goals)
   const personality = locks.personality ?? genPersonality(dimensionRng(seed, 'personality'), data)
   const client = locks.client ?? genClient(dimensionRng(seed, 'client'), data, personality)
@@ -61,15 +70,14 @@ export function generate(seed: string, data: Data, locks: Locks = {}): Brief {
   const palette = locks.palette ?? genPalette(dimensionRng(seed, 'palette'), twist.overrides)
   const type = locks.type ?? genType(dimensionRng(seed, 'type'), data.fonts, twist.overrides)
   const shape = locks.shape ?? genShape(dimensionRng(seed, 'shape'), data, personality, twist.overrides)
-  const layout =
-    locks.layout ?? genLayout(dimensionRng(seed, 'layout'), data.layout, { goal, timeBox, overrides: twist.overrides })
+  const layout = resolveLayout(locks.layout, { seed, goal: { id: goal.id, label: goal.label }, timeBox, overrides: twist.overrides }, data)
 
   return {
     seed,
     dataVersion: data.version,
     locked: DIMENSIONS.filter((d): d is Dimension => locks[d] !== undefined),
     twist,
-    timeBox: { id: timeBox.id, label: timeBox.label, minutes: timeBox.minutes, maxSections: timeBox.maxSections },
+    timeBox,
     goal: { id: goal.id, label: goal.label },
     personality,
     client,
@@ -78,6 +86,23 @@ export function generate(seed: string, data: Data, locks: Locks = {}): Brief {
     type,
     shape,
     layout,
+  }
+}
+
+/**
+ * A layout lock carries only the recipe (seed, goal, time box, overrides) and is
+ * regenerated from it, so it stays tiny in the URL but reproduces the same layout.
+ */
+function resolveLayout(lock: Locks['layout'], fresh: LayoutRecipe, data: Data): Layout {
+  if (lock && 'sections' in lock) return lock
+  const recipe = lock ? lock.recipe : fresh
+  return {
+    ...genLayout(dimensionRng(recipe.seed, 'layout'), data.layout, {
+      goal: recipe.goal,
+      timeBox: recipe.timeBox,
+      overrides: recipe.overrides,
+    }),
+    recipe,
   }
 }
 
