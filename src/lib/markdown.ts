@@ -1,4 +1,5 @@
 import type { Brief } from '../generator/types'
+import { googleFontsUrl } from '../generator/type'
 import { contrastVerdict } from './contrast'
 import { describeTone, poleLabel, spectrumName, TONE_ORDER } from './tone'
 
@@ -56,6 +57,17 @@ export function briefToMarkdown(brief: Brief, link: string): string {
       const c = brief.palette.contrast.find((p) => p.foreground === 'text' && p.background === 'surface')
       return c ? `${c.ratio}:1 (${contrastVerdict(c)})` : 'n/a'
     })(),
+    '',
+  )
+  const t = brief.type
+  lines.push(
+    '## Typography',
+    '',
+    `- **Strategy:** ${t.strategy}`,
+    `- **Heading font:** ${t.headingFamily} (${t.headingCategory}), weight ${t.headingWeight}, ${t.headingCase} case, ${t.tracking} tracking`,
+    `- **Body font:** ${t.bodyFamily} (${t.bodyCategory})`,
+    `- **Scale ratio:** ${t.scaleRatio}`,
+    `- **Google Fonts:** ${googleFontsUrl(t)}`,
     '',
   )
   lines.push('## Twist', '', `**${twist.label}**`, '', `Tip: ${twist.tip}`, '')

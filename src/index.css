@@ -359,3 +359,36 @@ dd {
 .swatch-contrast[data-pass='fail']::before {
   content: '⚠ ';
 }
+
+/* ---- Typography ---- */
+
+.type-preview {
+  margin-block: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.type-preview p {
+  margin: 0 0 0.75rem;
+}
+
+.type-h {
+  line-height: 1.15;
+}
+
+.scale {
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.scale th,
+.scale td {
+  padding: 0.25rem 1rem 0.25rem 0;
+  text-align: start;
+  font-weight: 400;
+}
+
+.scale tbody th {
+  font-weight: 600;
+}

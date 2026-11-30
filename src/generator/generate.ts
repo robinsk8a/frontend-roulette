@@ -1,5 +1,6 @@
 import { dimensionRng, type Rng } from '../lib/prng'
 import { genPalette } from './palette'
+import { genType } from './type'
 import {
   DIMENSIONS,
   type Brief,
@@ -43,7 +44,7 @@ const TONE_VALUES: readonly ToneValue[] = [-1, 0, 1]
  * Pure: same seed, data and locks in, same Brief out.
  *
  * Generation order (dependencies only flow forward):
- *   twist -> timeBox -> goal -> personality -> client -> voice (derived) -> palette
+ *   twist -> timeBox -> goal -> personality -> client -> voice (derived) -> palette -> type
  * The client's name needs the archetype, so personality comes before client.
  * Each dimension draws from its own stream, and a locked dimension keeps its
  * resolved value, so nothing upstream can change it.
@@ -56,6 +57,7 @@ export function generate(seed: string, data: Data, locks: Locks = {}): Brief {
   const client = locks.client ?? genClient(dimensionRng(seed, 'client'), data, personality)
   const voice = genVoice(dimensionRng(seed, 'voice'), data, personality, client, goal.label)
   const palette = locks.palette ?? genPalette(dimensionRng(seed, 'palette'), twist.overrides)
+  const type = locks.type ?? genType(dimensionRng(seed, 'type'), data.fonts, twist.overrides)
 
   return {
     seed,
@@ -68,6 +70,7 @@ export function generate(seed: string, data: Data, locks: Locks = {}): Brief {
     client,
     voice,
     palette,
+    type,
   }
 }
 

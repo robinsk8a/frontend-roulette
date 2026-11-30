@@ -1,5 +1,6 @@
+import fontsFile from '../data/fonts.json'
 import twistsFile from '../data/twists.json'
-import type { Data, Tone, TwistDef } from './types'
+import type { Data, FontFamily, Tone, TwistDef } from './types'
 
 /** Small hand-made dataset for tests. Real starter data comes in its own step. */
 const tone = (a: -1 | 0 | 1, b: -1 | 0 | 1, c: -1 | 0 | 1, d: -1 | 0 | 1): Tone => ({
@@ -13,6 +14,7 @@ export const fixtureData: Data = {
   version: 'test-1',
   twists: twistsFile.twists as TwistDef[],
   namedStyles: twistsFile.namedStyles,
+  fonts: fontsFile.families as FontFamily[],
   timeBoxes: [
     { id: '45m', label: '45 min', minutes: 45, maxSections: 3 },
     { id: '90m', label: '90 min', minutes: 90, maxSections: 5 },

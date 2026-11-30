@@ -55,6 +55,14 @@ const validators: Record<Dimension, (v: unknown) => boolean> = {
     Array.isArray(v.roles) &&
     v.roles.every((r) => isObject(r) && isString(r.role) && isString(r.hex) && isString(r.css) && isObject(r.oklch)) &&
     Array.isArray(v.contrast),
+  type: (v) =>
+    isObject(v) &&
+    isString(v.strategy) &&
+    isString(v.headingFamily) &&
+    isString(v.bodyFamily) &&
+    typeof v.scaleRatio === 'number' &&
+    typeof v.headingWeight === 'number' &&
+    Array.isArray(v.load),
 }
 
 export function encodeLocks(locks: Locks): string {

@@ -1,6 +1,6 @@
 /**
  * Types for the Brief (generator output) and the Data it is generated from.
- * Text dimensions (M1) and palette (M2) exist so far. Type, shape and layout
+ * Text dimensions (M1), palette and type (M2) exist so far. Shape and layout
  * join later and will read `twist.overrides`.
  */
 
@@ -139,8 +139,39 @@ export interface Palette {
   contrast: ContrastPair[]
 }
 
+// ---------- Typography ----------
+
+export type FontCategory = 'serif' | 'sans-serif' | 'monospace' | 'display' | 'handwriting'
+export type TypeStrategy = 'single' | 'classification-contrast' | 'display-neutral' | 'mono-accent'
+export type HeadingCase = 'sentence' | 'upper' | 'lower'
+export type Tracking = 'tight' | 'normal' | 'wide'
+
+export interface FontFamily {
+  family: string
+  category: FontCategory
+  /** 1 = most popular on Google Fonts. */
+  rank: number
+  /** Available upright weights. */
+  weights: number[]
+}
+
+export interface TypeChoice {
+  strategy: TypeStrategy
+  headingFamily: string
+  headingCategory: FontCategory
+  bodyFamily: string
+  bodyCategory: FontCategory
+  scaleRatio: number
+  /** Real weight the heading uses (snapped to what the family has). */
+  headingWeight: number
+  headingCase: HeadingCase
+  tracking: Tracking
+  /** Weights to request for each family, so the CSS URL never asks for one that does not exist. */
+  load: { family: string; weights: number[] }[]
+}
+
 /** Dimensions that can be locked, in generation order. */
-export const DIMENSIONS = ['twist', 'timeBox', 'goal', 'personality', 'client', 'palette'] as const
+export const DIMENSIONS = ['twist', 'timeBox', 'goal', 'personality', 'client', 'palette', 'type'] as const
 export type Dimension = (typeof DIMENSIONS)[number]
 
 export interface Brief {
@@ -155,6 +186,7 @@ export interface Brief {
   client: Client
   voice: Voice
   palette: Palette
+  type: TypeChoice
 }
 
 /** Resolved values to hold fixed while the rest is re-rolled. */
@@ -165,6 +197,7 @@ export type Locks = {
   personality?: Personality
   client?: Client
   palette?: Palette
+  type?: TypeChoice
 }
 
 // ---------- Data ----------
@@ -215,6 +248,8 @@ export interface Data {
   version: string
   twists: TwistDef[]
   namedStyles: NamedStyle[]
+  /** Google Fonts snapshot, most popular first. */
+  fonts: FontFamily[]
   timeBoxes: TimeBoxDef[]
   goals: Labeled[]
   archetypes: ArchetypeDef[]
