@@ -1,29 +1,31 @@
 :root {
   color-scheme: light dark;
-  --bg: oklch(98% 0.005 90);
-  --surface: oklch(100% 0 0);
-  --text: oklch(24% 0.01 90);
-  --muted: oklch(44% 0.01 90);
-  --border: oklch(78% 0.01 90);
-  --accent: oklch(45% 0.16 265);
+  /* Orange monochrome (hue ~55). Pairs checked with culori: text 15:1, muted 7:1,
+     accent button 5.8:1, borders and focus 3:1 or more. */
+  --bg: oklch(97.5% 0.012 60);
+  --surface: oklch(99.5% 0.004 60);
+  --text: oklch(25% 0.03 55);
+  --muted: oklch(45% 0.06 55);
+  --border: oklch(62% 0.07 55);
+  --accent: oklch(52% 0.17 50);
   --on-accent: oklch(100% 0 0);
-  --note-bg: oklch(95% 0.05 85);
-  --focus: oklch(50% 0.2 265);
+  --note-bg: oklch(94% 0.06 70);
+  --focus: oklch(45% 0.17 45);
   font-family: system-ui, sans-serif;
   line-height: 1.5;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: oklch(20% 0.01 90);
-    --surface: oklch(25% 0.01 90);
-    --text: oklch(94% 0.005 90);
-    --muted: oklch(77% 0.01 90);
-    --border: oklch(45% 0.01 90);
-    --accent: oklch(78% 0.12 265);
-    --on-accent: oklch(20% 0.02 265);
-    --note-bg: oklch(30% 0.05 85);
-    --focus: oklch(80% 0.15 265);
+    --bg: oklch(20% 0.02 55);
+    --surface: oklch(25% 0.025 55);
+    --text: oklch(95% 0.01 60);
+    --muted: oklch(78% 0.04 60);
+    --border: oklch(60% 0.06 55);
+    --accent: oklch(75% 0.16 55);
+    --on-accent: oklch(20% 0.03 55);
+    --note-bg: oklch(32% 0.06 60);
+    --focus: oklch(80% 0.14 60);
   }
 }
 
