@@ -1,14 +1,126 @@
 [
-  { "id": "innocent", "label": "Innocent", "drive": "Optimism, simplicity", "namePatternWeights": { "adjnoun": 3, "the": 1.5 } },
-  { "id": "everyman", "label": "Everyman", "drive": "Belonging, being down to earth", "namePatternWeights": { "founder": 3, "nounbiz": 1.5 } },
-  { "id": "hero", "label": "Hero", "drive": "Mastery, achievement", "namePatternWeights": { "founder": 2, "nounbiz": 2 } },
-  { "id": "outlaw", "label": "Outlaw", "drive": "Liberation, disruption", "namePatternWeights": { "nounbiz": 3, "compound": 1.5 } },
-  { "id": "explorer", "label": "Explorer", "drive": "Freedom, discovery", "namePatternWeights": { "compound": 2, "nounbiz": 2 } },
-  { "id": "creator", "label": "Creator", "drive": "Imagination, making things", "namePatternWeights": { "studio": 3, "compound": 2 } },
-  { "id": "ruler", "label": "Ruler", "drive": "Control, stability", "namePatternWeights": { "founder": 3, "studio": 1.5, "compound": 0.5 } },
-  { "id": "magician", "label": "Magician", "drive": "Transformation", "namePatternWeights": { "compound": 3, "the": 2 } },
-  { "id": "lover", "label": "Lover", "drive": "Intimacy, pleasure", "namePatternWeights": { "the": 3, "adjnoun": 2 } },
-  { "id": "caregiver", "label": "Caregiver", "drive": "Service, protection", "namePatternWeights": { "the": 2, "founder": 1.5, "adjnoun": 1.5 } },
-  { "id": "jester", "label": "Jester", "drive": "Fun, play", "namePatternWeights": { "compound": 3, "adjnoun": 2, "founder": 0.3 } },
-  { "id": "sage", "label": "Sage", "drive": "Knowledge, truth", "namePatternWeights": { "the": 2, "studio": 2, "founder": 1.5 } }
+  {
+    "id": "innocent",
+    "label": "Innocent",
+    "drive": "Optimism, simplicity",
+    "namePatternWeights": {
+      "adjnoun": 3,
+      "the": 1.5
+    },
+    "roundness": 1
+  },
+  {
+    "id": "everyman",
+    "label": "Everyman",
+    "drive": "Belonging, being down to earth",
+    "namePatternWeights": {
+      "founder": 3,
+      "nounbiz": 1.5
+    },
+    "roundness": 0
+  },
+  {
+    "id": "hero",
+    "label": "Hero",
+    "drive": "Mastery, achievement",
+    "namePatternWeights": {
+      "founder": 2,
+      "nounbiz": 2
+    },
+    "roundness": -1
+  },
+  {
+    "id": "outlaw",
+    "label": "Outlaw",
+    "drive": "Liberation, disruption",
+    "namePatternWeights": {
+      "nounbiz": 3,
+      "compound": 1.5
+    },
+    "roundness": -1
+  },
+  {
+    "id": "explorer",
+    "label": "Explorer",
+    "drive": "Freedom, discovery",
+    "namePatternWeights": {
+      "compound": 2,
+      "nounbiz": 2
+    },
+    "roundness": 0
+  },
+  {
+    "id": "creator",
+    "label": "Creator",
+    "drive": "Imagination, making things",
+    "namePatternWeights": {
+      "studio": 3,
+      "compound": 2
+    },
+    "roundness": 0
+  },
+  {
+    "id": "ruler",
+    "label": "Ruler",
+    "drive": "Control, stability",
+    "namePatternWeights": {
+      "founder": 3,
+      "studio": 1.5,
+      "compound": 0.5
+    },
+    "roundness": -1
+  },
+  {
+    "id": "magician",
+    "label": "Magician",
+    "drive": "Transformation",
+    "namePatternWeights": {
+      "compound": 3,
+      "the": 2
+    },
+    "roundness": 0
+  },
+  {
+    "id": "lover",
+    "label": "Lover",
+    "drive": "Intimacy, pleasure",
+    "namePatternWeights": {
+      "the": 3,
+      "adjnoun": 2
+    },
+    "roundness": 1
+  },
+  {
+    "id": "caregiver",
+    "label": "Caregiver",
+    "drive": "Service, protection",
+    "namePatternWeights": {
+      "the": 2,
+      "founder": 1.5,
+      "adjnoun": 1.5
+    },
+    "roundness": 1
+  },
+  {
+    "id": "jester",
+    "label": "Jester",
+    "drive": "Fun, play",
+    "namePatternWeights": {
+      "compound": 3,
+      "adjnoun": 2,
+      "founder": 0.3
+    },
+    "roundness": 1
+  },
+  {
+    "id": "sage",
+    "label": "Sage",
+    "drive": "Knowledge, truth",
+    "namePatternWeights": {
+      "the": 2,
+      "studio": 2,
+      "founder": 1.5
+    },
+    "roundness": -1
+  }
 ]

@@ -2,6 +2,7 @@ import type { Data } from '../generator/types'
 import archetypes from './archetypes.json'
 import config from './config.json'
 import fonts from './fonts.json'
+import layout from './layout.json'
 import names from './names.json'
 import sampleLines from './sample-lines.json'
 import sectors from './sectors.json'
@@ -17,6 +18,7 @@ export const data = {
   twists: twistsFile.twists,
   namedStyles: twistsFile.namedStyles,
   fonts: fonts.families,
+  layout,
   timeBoxes: config.timeBoxes,
   goals: config.goals,
   archetypes,

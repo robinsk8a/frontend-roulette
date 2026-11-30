@@ -1,4 +1,5 @@
 import type { Brief } from '../generator/types'
+import { LayoutView } from './LayoutView'
 import { PaletteView } from './PaletteView'
 import { TypeView } from './TypeView'
 import { describeTone, poleLabel, spectrumName, TONE_ORDER } from '../lib/tone'
@@ -67,6 +68,8 @@ export function BriefView({ brief }: { brief: Brief }) {
       <PaletteView palette={brief.palette} />
 
       <TypeView brief={brief} />
+
+      <LayoutView brief={brief} />
 
       <section aria-labelledby="h-twist">
         <h3 id="h-twist">Twist</h3>

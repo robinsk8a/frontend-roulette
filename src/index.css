@@ -392,3 +392,130 @@ dd {
 .scale tbody th {
   font-weight: 600;
 }
+
+/* ---- Wireframe ---- */
+
+.wireframe-scroll {
+  overflow: auto;
+  max-block-size: 80vh;
+  margin-block: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.wireframe {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 1100px;
+  block-size: auto;
+}
+
+.wf-note {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.wireframe text {
+  fill: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+.wf-page {
+  fill: var(--surface);
+  stroke: var(--border);
+}
+
+.wf-band {
+  fill: none;
+}
+
+.wf-stretch .wf-band {
+  fill: var(--note-bg);
+  opacity: 0.55;
+}
+
+.wf-stretch .wf-region {
+  opacity: 0.6;
+}
+
+.wf-sep {
+  stroke: var(--border);
+  stroke-dasharray: 8 6;
+}
+
+.wf-section-name {
+  font-weight: 700;
+}
+
+.wf-section-meta {
+  fill: var(--muted);
+}
+
+.wf-box {
+  fill: var(--surface);
+  stroke: var(--text);
+}
+
+.wf-media .wf-box,
+.wf-decor .wf-box {
+  fill: var(--note-bg);
+}
+
+.wf-cta .wf-box {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.wf-cta text {
+  fill: var(--on-accent);
+  font-weight: 700;
+}
+
+.wf-heading .wf-box,
+.wf-eyebrow .wf-box,
+.wf-body .wf-box {
+  stroke: var(--muted);
+  stroke-dasharray: 5 4;
+}
+
+.wf-mark line {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.wf-bar rect {
+  fill: var(--text);
+  opacity: 0.8;
+}
+
+.wf-line line {
+  stroke: var(--muted);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.wf-shadow-hard {
+  fill: var(--text);
+}
+
+.wf-shadow-soft {
+  fill: var(--text);
+  opacity: 0.14;
+}
+
+.wf-shadow-layer {
+  fill: var(--surface);
+  stroke: var(--muted);
+}
+
+.wf-label {
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+}
+
+.wf-cta .wf-label {
+  stroke: var(--accent);
+}

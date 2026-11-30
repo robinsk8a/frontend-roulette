@@ -1,0 +1,568 @@
+{
+  "grid": {
+    "types": [
+      {
+        "id": "manuscript",
+        "weight": 1
+      },
+      {
+        "id": "column",
+        "weight": 3
+      },
+      {
+        "id": "asymmetric",
+        "weight": 2.5
+      },
+      {
+        "id": "modular",
+        "weight": 1.5
+      },
+      {
+        "id": "hierarchical",
+        "weight": 1.5
+      }
+    ],
+    "columns": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      16
+    ],
+    "ratios": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        1.618
+      ],
+      [
+        3,
+        5
+      ]
+    ]
+  },
+  "operators": {
+    "reorder": 0.3,
+    "drop-hero": 0.25,
+    "repeat": 0.3,
+    "invert-density": 0.3
+  },
+  "pageArchetypes": [
+    {
+      "id": "saas",
+      "label": "Product / SaaS landing",
+      "goalWeights": {
+        "sell": 4,
+        "leads": 4,
+        "signup": 6
+      },
+      "sections": [
+        [
+          "nav"
+        ],
+        [
+          "hero"
+        ],
+        [
+          "logos"
+        ],
+        [
+          "features"
+        ],
+        [
+          "steps"
+        ],
+        [
+          "testimonials"
+        ],
+        [
+          "pricing"
+        ],
+        [
+          "faq"
+        ],
+        [
+          "cta"
+        ],
+        [
+          "footer"
+        ]
+      ]
+    },
+    {
+      "id": "portfolio",
+      "label": "Portfolio / studio",
+      "goalWeights": {
+        "showcase": 8
+      },
+      "sections": [
+        [
+          "nav"
+        ],
+        [
+          "hero",
+          "type-only"
+        ],
+        [
+          "gallery"
+        ],
+        [
+          "alternating"
+        ],
+        [
+          "content"
+        ],
+        [
+          "contact"
+        ],
+        [
+          "footer"
+        ]
+      ]
+    },
+    {
+      "id": "editorial",
+      "label": "Editorial / magazine",
+      "goalWeights": {
+        "inform": 6
+      },
+      "sections": [
+        [
+          "nav",
+          "masthead"
+        ],
+        [
+          "hero",
+          "media-first"
+        ],
+        [
+          "blog"
+        ],
+        [
+          "content"
+        ],
+        [
+          "cta",
+          "centered"
+        ],
+        [
+          "footer"
+        ]
+      ]
+    },
+    {
+      "id": "local",
+      "label": "Local business",
+      "goalWeights": {
+        "leads": 6,
+        "sell": 1.5
+      },
+      "sections": [
+        [
+          "nav"
+        ],
+        [
+          "hero"
+        ],
+        [
+          "features"
+        ],
+        [
+          "gallery"
+        ],
+        [
+          "testimonials"
+        ],
+        [
+          "contact",
+          "map-form"
+        ],
+        [
+          "footer"
+        ]
+      ]
+    },
+    {
+      "id": "event",
+      "label": "Event / launch",
+      "goalWeights": {
+        "event": 10
+      },
+      "sections": [
+        [
+          "nav"
+        ],
+        [
+          "hero"
+        ],
+        [
+          "stats"
+        ],
+        [
+          "timeline"
+        ],
+        [
+          "content"
+        ],
+        [
+          "pricing"
+        ],
+        [
+          "faq"
+        ],
+        [
+          "footer"
+        ]
+      ]
+    },
+    {
+      "id": "storytelling",
+      "label": "Storytelling long-scroll",
+      "goalWeights": {
+        "inform": 4,
+        "cause": 8
+      },
+      "tall": true,
+      "sections": [
+        [
+          "nav",
+          "hidden"
+        ],
+        [
+          "hero",
+          "bleed"
+        ],
+        [
+          "alternating"
+        ],
+        [
+          "content"
+        ],
+        [
+          "alternating"
+        ],
+        [
+          "stats"
+        ],
+        [
+          "cta"
+        ],
+        [
+          "footer"
+        ]
+      ]
+    },
+    {
+      "id": "ecommerce",
+      "label": "E-commerce product",
+      "goalWeights": {
+        "sell": 8
+      },
+      "sections": [
+        [
+          "nav"
+        ],
+        [
+          "hero",
+          "product"
+        ],
+        [
+          "features"
+        ],
+        [
+          "testimonials"
+        ],
+        [
+          "gallery"
+        ],
+        [
+          "footer"
+        ]
+      ]
+    },
+    {
+      "id": "single-screen",
+      "label": "Single-screen / poster",
+      "goalWeights": {
+        "signup": 3,
+        "inform": 1.5
+      },
+      "sections": [
+        [
+          "hero",
+          "poster"
+        ]
+      ]
+    }
+  ],
+  "goalExtras": {
+    "sell": [
+      "testimonials",
+      "faq",
+      "comparison",
+      "pricing"
+    ],
+    "leads": [
+      "testimonials",
+      "faq",
+      "contact",
+      "logos"
+    ],
+    "showcase": [
+      "gallery",
+      "team",
+      "timeline",
+      "content"
+    ],
+    "inform": [
+      "blog",
+      "content",
+      "faq",
+      "timeline"
+    ],
+    "cause": [
+      "stats",
+      "testimonials",
+      "timeline",
+      "team",
+      "contact"
+    ],
+    "signup": [
+      "features",
+      "testimonials",
+      "faq",
+      "logos"
+    ],
+    "event": [
+      "faq",
+      "team",
+      "gallery",
+      "logos"
+    ]
+  },
+  "ctaGoals": [
+    "sell",
+    "leads",
+    "signup",
+    "event"
+  ],
+  "sections": [
+    {
+      "id": "nav",
+      "label": "Navigation bar",
+      "heading": false,
+      "variants": [
+        "left",
+        "center",
+        "split",
+        "hidden",
+        "masthead"
+      ]
+    },
+    {
+      "id": "hero",
+      "label": "Hero",
+      "heading": true,
+      "variants": [
+        "centered",
+        "split",
+        "asymmetric",
+        "bleed",
+        "type-only",
+        "media-first",
+        "poster",
+        "product"
+      ]
+    },
+    {
+      "id": "logos",
+      "label": "Logo strip",
+      "heading": true,
+      "variants": [
+        "row",
+        "grid",
+        "strip"
+      ]
+    },
+    {
+      "id": "features",
+      "label": "Feature grid",
+      "heading": true,
+      "variants": [
+        "cols",
+        "rows",
+        "pairs"
+      ]
+    },
+    {
+      "id": "alternating",
+      "label": "Alternating features",
+      "heading": true,
+      "variants": [
+        "zigzag",
+        "all-left",
+        "sticky"
+      ]
+    },
+    {
+      "id": "bento",
+      "label": "Bento grid",
+      "heading": true,
+      "variants": [
+        "one-dominant",
+        "two-dominant",
+        "mixed"
+      ]
+    },
+    {
+      "id": "steps",
+      "label": "How it works",
+      "heading": true,
+      "variants": [
+        "horizontal",
+        "vertical",
+        "numbered"
+      ]
+    },
+    {
+      "id": "stats",
+      "label": "Stats band",
+      "heading": true,
+      "variants": [
+        "row",
+        "with-quote",
+        "oversized"
+      ]
+    },
+    {
+      "id": "testimonials",
+      "label": "Testimonials",
+      "heading": true,
+      "variants": [
+        "single",
+        "grid",
+        "wall"
+      ]
+    },
+    {
+      "id": "pricing",
+      "label": "Pricing",
+      "heading": true,
+      "variants": [
+        "featured-middle",
+        "single",
+        "table"
+      ]
+    },
+    {
+      "id": "comparison",
+      "label": "Comparison",
+      "heading": true,
+      "variants": [
+        "versus",
+        "matrix"
+      ]
+    },
+    {
+      "id": "gallery",
+      "label": "Gallery",
+      "heading": true,
+      "variants": [
+        "uniform",
+        "masonry",
+        "large-thumbs",
+        "strip"
+      ]
+    },
+    {
+      "id": "team",
+      "label": "Team",
+      "heading": true,
+      "variants": [
+        "grid",
+        "list",
+        "founder"
+      ]
+    },
+    {
+      "id": "timeline",
+      "label": "Timeline",
+      "heading": true,
+      "variants": [
+        "vertical",
+        "horizontal",
+        "alternating"
+      ]
+    },
+    {
+      "id": "faq",
+      "label": "FAQ",
+      "heading": true,
+      "variants": [
+        "single",
+        "two-columns",
+        "grouped"
+      ]
+    },
+    {
+      "id": "content",
+      "label": "Content block",
+      "heading": true,
+      "variants": [
+        "manuscript",
+        "sidebar",
+        "pull-quote"
+      ]
+    },
+    {
+      "id": "blog",
+      "label": "Blog or news cards",
+      "heading": true,
+      "variants": [
+        "grid",
+        "list",
+        "featured"
+      ]
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "heading": true,
+      "variants": [
+        "form-only",
+        "split",
+        "map-form"
+      ]
+    },
+    {
+      "id": "cta",
+      "label": "CTA band",
+      "heading": true,
+      "variants": [
+        "centered",
+        "split",
+        "full-bleed"
+      ]
+    },
+    {
+      "id": "footer",
+      "label": "Footer",
+      "heading": false,
+      "variants": [
+        "minimal",
+        "fat",
+        "wordmark"
+      ]
+    }
+  ]
+}

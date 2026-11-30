@@ -63,6 +63,14 @@ const validators: Record<Dimension, (v: unknown) => boolean> = {
     typeof v.scaleRatio === 'number' &&
     typeof v.headingWeight === 'number' &&
     Array.isArray(v.load),
+  shape: (v) => isObject(v) && isString(v.radius) && isString(v.border) && isString(v.depth),
+  layout: (v) =>
+    isObject(v) &&
+    isObject(v.archetype) &&
+    isObject(v.grid) &&
+    Array.isArray(v.sections) &&
+    v.sections.every((s) => isObject(s) && Array.isArray(s.regions) && isObject(s.rect)) &&
+    typeof v.height === 'number',
 }
 
 export function encodeLocks(locks: Locks): string {

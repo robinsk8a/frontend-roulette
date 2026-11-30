@@ -1,6 +1,7 @@
 import fontsFile from '../data/fonts.json'
+import layoutFile from '../data/layout.json'
 import twistsFile from '../data/twists.json'
-import type { Data, FontFamily, Tone, TwistDef } from './types'
+import type { Data, FontFamily, LayoutData, Tone, TwistDef } from './types'
 
 /** Small hand-made dataset for tests. Real starter data comes in its own step. */
 const tone = (a: -1 | 0 | 1, b: -1 | 0 | 1, c: -1 | 0 | 1, d: -1 | 0 | 1): Tone => ({
@@ -13,8 +14,9 @@ const tone = (a: -1 | 0 | 1, b: -1 | 0 | 1, c: -1 | 0 | 1, d: -1 | 0 | 1): Tone 
 export const fixtureData: Data = {
   version: 'test-1',
   twists: twistsFile.twists as TwistDef[],
-  namedStyles: twistsFile.namedStyles,
+  namedStyles: twistsFile.namedStyles as Data['namedStyles'],
   fonts: fontsFile.families as FontFamily[],
+  layout: layoutFile as unknown as LayoutData,
   timeBoxes: [
     { id: '45m', label: '45 min', minutes: 45, maxSections: 3 },
     { id: '90m', label: '90 min', minutes: 90, maxSections: 5 },
@@ -26,9 +28,9 @@ export const fixtureData: Data = {
     { id: 'showcase', label: 'Showcase work' },
   ],
   archetypes: [
-    { id: 'ruler', label: 'Ruler', drive: 'Control, stability', namePatternWeights: { founder: 3 } },
-    { id: 'jester', label: 'Jester', drive: 'Fun, play', namePatternWeights: { compound: 3 } },
-    { id: 'sage', label: 'Sage', drive: 'Knowledge, truth' },
+    { id: 'ruler', label: 'Ruler', drive: 'Control, stability', roundness: -1, namePatternWeights: { founder: 3 } },
+    { id: 'jester', label: 'Jester', drive: 'Fun, play', roundness: 1, namePatternWeights: { compound: 3 } },
+    { id: 'sage', label: 'Sage', drive: 'Knowledge, truth', roundness: -1 },
   ],
   toneWords: [
     { word: 'authoritative', fits: { funnySerious: 1, formalCasual: -1 } },

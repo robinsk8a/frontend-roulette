@@ -70,6 +70,33 @@ export function briefToMarkdown(brief: Brief, link: string): string {
     `- **Google Fonts:** ${googleFontsUrl(t)}`,
     '',
   )
+  const { shape, layout } = brief
+  lines.push(
+    '## Shape and visual language',
+    '',
+    ...(shape.namedStyle ? [`**Named style: ${shape.namedStyle.name}.** ${shape.namedStyle.traits}.`, ''] : []),
+    `- **Corner radius:** ${shape.radius}`,
+    `- **Border:** ${shape.border}`,
+    `- **Depth:** ${shape.depth}`,
+    `- **Motif:** ${shape.motif}`,
+    `- **Imagery:** ${shape.imagery}`,
+    `- **Icons:** ${shape.icons}`,
+    `- **Texture:** ${shape.texture}`,
+    '',
+    '## Page layout',
+    '',
+    `**${layout.archetype.label}.** ${layout.gridLabel}.`,
+    '',
+    `Density: ${layout.density}. Break operators: ${layout.breakOperators.join(', ') || 'none'}.`,
+    '',
+    'Sections, in order (stretch = only if time is left in the time box):',
+    '',
+    ...layout.sections.map((s, i) => {
+      const roles = [...new Set(s.regions.map((r) => r.role))].join(', ')
+      return `${i + 1}. ${s.name} (${s.variant})${s.stretch ? ' [stretch]' : ''}${s.added ? ' [added to keep a CTA]' : ''}: ${roles}`
+    }),
+    '',
+  )
   lines.push('## Twist', '', `**${twist.label}**`, '', `Tip: ${twist.tip}`, '')
   const overrides = Object.entries(twist.overrides)
   if (overrides.length > 0) {
