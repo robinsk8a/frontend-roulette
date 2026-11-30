@@ -69,7 +69,7 @@ function Marks({ region }: { region: Region }) {
 }
 
 /** A wireframe drawn from Layout data. Reads data only; makes no decisions. */
-export function WireframeView({ layout, shape }: { layout: Layout; shape: ShapeChoice }) {
+export function WireframeView({ layout, shape, compact = false }: { layout: Layout; shape: ShapeChoice; compact?: boolean }) {
   const id = useId()
   const title = `Wireframe of a ${layout.archetype.label.toLowerCase()} page with ${layout.sections.length} section${layout.sections.length === 1 ? '' : 's'}`
   const stroke = STROKE[shape.border]
@@ -77,7 +77,7 @@ export function WireframeView({ layout, shape }: { layout: Layout; shape: ShapeC
 
   return (
     <svg
-      className="wireframe"
+      className={compact ? 'wireframe compact' : 'wireframe'}
       viewBox={`${-LABEL_GUTTER} 0 ${layout.width + LABEL_GUTTER + 16} ${layout.height}`}
       role="img"
       aria-labelledby={`${id}-t`}

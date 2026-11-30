@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { lazy, Suspense, useMemo } from 'react'
 import { BriefView } from './components/BriefView'
 import { CopyButton } from './components/CopyButton'
 import { data } from './data'
@@ -8,12 +8,17 @@ import { briefToMarkdown } from './lib/markdown'
 import { randomSeed, seedFromSearch, withSeed } from './lib/seed'
 import { navigate, useSearch } from './lib/useSearch'
 
+/** Dev-only variety page; the condition is replaced at build time, so it never ships. */
+const VarietyPage = import.meta.env.DEV ? lazy(() => import('./components/VarietyPage')) : null
+
 export default function App() {
   const search = useSearch()
   const brief = useMemo(
     () => generate(seedFromSearch(search), data, locksFromSearch(search)),
     [search],
   )
+
+  const showVariety = VarietyPage !== null && new URLSearchParams(search).get('dev') === 'variety'
 
   const spin = () => navigate(withSeed(search, randomSeed()))
 
@@ -23,6 +28,14 @@ export default function App() {
   }
 
   const link = () => `${window.location.origin}${window.location.pathname}${withSeed(search, brief.seed)}`
+
+  if (showVariety && VarietyPage) {
+    return (
+      <Suspense fallback={<p>Loading…</p>}>
+        <VarietyPage search={search} />
+      </Suspense>
+    )
+  }
 
   return (
     <>

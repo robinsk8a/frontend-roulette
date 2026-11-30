@@ -519,3 +519,58 @@ dd {
 .wf-cta .wf-label {
   stroke: var(--accent);
 }
+
+/* ---- Variety page (dev) ---- */
+
+.variety-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.variety-grid article {
+  block-size: 100%;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.variety-grid h3 {
+  margin: 0;
+}
+
+.variety-grid p {
+  margin: 0 0 0.25rem;
+  font-size: 0.8125rem;
+}
+
+.variety-wf {
+  max-block-size: 28rem;
+  margin-block-start: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.wireframe.compact {
+  min-inline-size: 0;
+}
+
+.wireframe.compact text {
+  display: none;
+}
+
+.report {
+  margin-block-end: 1.5rem;
+}
+
+.report.pass {
+  border-inline-start: 6px solid var(--accent);
+}
+
+.report.fail {
+  border-inline-start: 6px dashed var(--text);
+}

@@ -407,11 +407,13 @@ export interface SectionDef {
 export interface PageArchetypeDef {
   id: string
   label: string
-  /** Odds multipliers by goal id; unlisted goals get 1. */
+  /** Odds for goals not listed in goalWeights. Defaults to 1. */
+  base?: number
+  /** Odds multipliers by goal id. */
   goalWeights: Record<string, number>
   tall?: boolean
-  /** Ordered [sectionId, variant?]. */
-  sections: [string, string?][]
+  /** Ordered [sectionId, variant?]. A list of variants means "pick one of these". */
+  sections: [string, (string | string[])?][]
 }
 
 export interface LayoutData {

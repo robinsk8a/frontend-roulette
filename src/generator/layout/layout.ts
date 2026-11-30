@@ -54,7 +54,7 @@ export function genLayout(rng: Rng, data: LayoutData, input: LayoutInput): Layou
     (forced ? data.pageArchetypes.find((a) => a.id === forced) : undefined) ??
     rng.weighted(
       data.pageArchetypes,
-      data.pageArchetypes.map((a) => a.goalWeights[goal.id] ?? 1),
+      data.pageArchetypes.map((a) => a.goalWeights[goal.id] ?? a.base ?? 1),
     )
 
   // --- grid
@@ -67,7 +67,10 @@ export function genLayout(rng: Rng, data: LayoutData, input: LayoutInput): Layou
   const densityRoll = rng.chance(0.5)
 
   const singleScreen = archetype.id === 'single-screen'
-  let items: Item[] = archetype.sections.map(([type, variant]) => ({ type, variant }))
+  let items: Item[] = archetype.sections.map(([type, variant]) => ({
+    type,
+    variant: Array.isArray(variant) ? variant[rng.int(variant.length)] : variant,
+  }))
 
   // --- goal extras: sections this goal makes more likely
   if (!singleScreen) {

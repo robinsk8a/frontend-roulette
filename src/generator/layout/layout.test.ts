@@ -26,7 +26,7 @@ describe('layout data and builders agree', () => {
       for (const [type, variant] of a.sections) {
         const def = sectionDefs.get(type)
         expect(def, `${a.id}: ${type}`).toBeDefined()
-        if (variant) expect(def!.variants, `${a.id}: ${type}/${variant}`).toContain(variant)
+        for (const v of [variant ?? []].flat()) expect(def!.variants, `${a.id}: ${type}/${v}`).toContain(v)
       }
     }
     for (const list of Object.values(data.layout.goalExtras)) {

@@ -111,7 +111,11 @@
         ],
         [
           "hero",
-          "type-only"
+          [
+            "type-only",
+            "asymmetric",
+            "bleed"
+          ]
         ],
         [
           "gallery"
@@ -143,7 +147,11 @@
         ],
         [
           "hero",
-          "media-first"
+          [
+            "media-first",
+            "split",
+            "centered"
+          ]
         ],
         [
           "blog"
@@ -228,6 +236,7 @@
     {
       "id": "storytelling",
       "label": "Storytelling long-scroll",
+      "base": 0.6,
       "goalWeights": {
         "inform": 4,
         "cause": 8
@@ -240,7 +249,11 @@
         ],
         [
           "hero",
-          "bleed"
+          [
+            "bleed",
+            "centered",
+            "media-first"
+          ]
         ],
         [
           "alternating"
@@ -274,7 +287,10 @@
         ],
         [
           "hero",
-          "product"
+          [
+            "product",
+            "media-first"
+          ]
         ],
         [
           "features"
@@ -293,6 +309,7 @@
     {
       "id": "single-screen",
       "label": "Single-screen / poster",
+      "base": 0.2,
       "goalWeights": {
         "signup": 3,
         "inform": 1.5
