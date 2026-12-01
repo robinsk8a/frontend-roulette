@@ -7,7 +7,7 @@ export default defineConfig({
   base: './',
   plugins: [react()],
   // Fixed ports: localStorage is per-origin, so a drifting port would "lose" the project log.
-  server: { port: 5173, strictPort: true },
+  server: { port: 5175, strictPort: true },
   preview: { port: 4173, strictPort: true },
   test: { include: ['src/**/*.test.ts'] },
 })

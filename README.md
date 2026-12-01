@@ -34,7 +34,7 @@ pnpm install
 pnpm dev
 ```
 
-Open <http://localhost:5173>. The port is fixed (`strictPort`), because the planned project log lives in `localStorage`, which is tied to the exact origin. If the port is taken, Vite stops instead of moving to another one.
+Open <http://localhost:5175>. The port is fixed (`strictPort`), because the planned project log lives in `localStorage`, which is tied to the exact origin. If the port is taken, Vite stops instead of moving to another one.
 
 To run a production build locally:
 
@@ -46,17 +46,17 @@ The preview serves on <http://localhost:4173>.
 
 ## What a brief contains
 
-| Part | What you get |
-| --- | --- |
-| **Client** | Sector, business, scale, audience and a fictional name. Always labelled fictional. |
-| **Site goal** | One of: sell, generate leads, showcase work, inform, support a cause, sign up, register for an event. |
-| **Personality and tone** | A brand archetype (12), a position on four tone spectrums (funny/serious, formal/casual, respectful/irreverent, enthusiastic/matter-of-fact), 1 to 2 tone words and one sample headline. A tone that fights what the sector would normally sound like is flagged as a **deliberate twist**. |
-| **Palette** | Generated in OKLCH from a harmony rule, a dominant hue and derived accents. Every role shows its hex, its `oklch()` value and its real contrast ratio. **Text on background always passes WCAG AA (4.5:1).** |
-| **Typography** | A pairing strategy, two Google Fonts families (previewed live), a type scale ratio, heading weight, case and tracking. |
-| **Shape and visual language** | Corner radius, border, depth, motif, imagery, icons, texture. Or a named style (Neobrutalism, Claymorphism, Flat, Swiss, Skeuomorphism) when a twist rolls one. |
-| **Page layout** | A page archetype, a grid (printed as a label such as "9-column modular, 5 rows, regular margins, tight gutters, left axis") and a **wireframe**: 20 section types, 67 variants, drawn as SVG on a 1440 px desktop canvas with a slot role in every box. |
-| **Twist** | One constraint, such as "dark mode only", "one font only", "everything centered" or "a 404 page as the home page". Most twists are enforced in the generated brief; the rest come with a one-line tip. |
-| **Time box** | 45 min, 90 min or 3 h. It caps how many sections are core. The rest are marked **stretch**. |
+| Part                          | What you get                                                                                                                                                                                                                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Client**                    | Sector, business, scale, audience and a fictional name. Always labelled fictional.                                                                                                                                                                                                          |
+| **Site goal**                 | One of: sell, generate leads, showcase work, inform, support a cause, sign up, register for an event.                                                                                                                                                                                       |
+| **Personality and tone**      | A brand archetype (12), a position on four tone spectrums (funny/serious, formal/casual, respectful/irreverent, enthusiastic/matter-of-fact), 1 to 2 tone words and one sample headline. A tone that fights what the sector would normally sound like is flagged as a **deliberate twist**. |
+| **Palette**                   | Generated in OKLCH from a harmony rule, a dominant hue and derived accents. Every role shows its hex, its `oklch()` value and its real contrast ratio. **Text on background always passes WCAG AA (4.5:1).**                                                                                |
+| **Typography**                | A pairing strategy, two Google Fonts families (previewed live), a type scale ratio, heading weight, case and tracking.                                                                                                                                                                      |
+| **Shape and visual language** | Corner radius, border, depth, motif, imagery, icons, texture. Or a named style (Neobrutalism, Claymorphism, Flat, Swiss, Skeuomorphism) when a twist rolls one.                                                                                                                             |
+| **Page layout**               | A page archetype, a grid (printed as a label such as "9-column modular, 5 rows, regular margins, tight gutters, left axis") and a **wireframe**: 20 section types, 67 variants, drawn as SVG on a 1440 px desktop canvas with a slot role in every box.                                     |
+| **Twist**                     | One constraint, such as "dark mode only", "one font only", "everything centered" or "a 404 page as the home page". Most twists are enforced in the generated brief; the rest come with a one-line tip.                                                                                      |
+| **Time box**                  | 45 min, 90 min or 3 h. It caps how many sections are core. The rest are marked **stretch**.                                                                                                                                                                                                 |
 
 ## How to use it
 
@@ -64,7 +64,7 @@ The preview serves on <http://localhost:4173>.
 2. **Spin** for a new random brief, or type a seed in the seed box to reproduce one.
 3. **Lock what you like** (palette, say) and spin again: locked dimensions keep their value, the rest are re-rolled.
 4. **Read the brief.** The palette swatches, font previews and wireframe are all on the page.
-5. **Take it away:** *Copy as Markdown* for the new repo's README, *Download JSON* for the full data, *Download SVG* for the wireframe.
+5. **Take it away:** _Copy as Markdown_ for the new repo's README, _Download JSON_ for the full data, _Download SVG_ for the wireframe.
 6. **Build it** somewhere else, in its own repo, in any stack.
 
 The browser's Back button returns to the previous brief, and so does undoing a lock.
@@ -82,24 +82,24 @@ The full picture is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## URLs
 
-| Parameter | Meaning |
-| --- | --- |
-| `?seed=…` | Any text. The same seed reproduces the same brief. With no seed, today's date (`YYYY-MM-DD`, local time) is used. |
-| `&lock=…` | Locked dimensions, as base64url JSON. The app writes it for you. Malformed values are ignored, never an error. |
+| Parameter      | Meaning                                                                                                           |
+| -------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `?seed=…`      | Any text. The same seed reproduces the same brief. With no seed, today's date (`YYYY-MM-DD`, local time) is used. |
+| `&lock=…`      | Locked dimensions, as base64url JSON. The app writes it for you. Malformed values are ignored, never an error.    |
 | `?dev=variety` | **Dev only (not in production builds).** The 12-seed variety page. Add `&prefix=…&batch=…` to choose which seeds. |
 
-Example: `http://localhost:5173/?seed=2026-11-28` always shows the same brief.
+Example: `http://localhost:5175/?seed=2026-11-28` always shows the same brief.
 
 ## Scripts
 
-| Command | What it does |
-| --- | --- |
-| `pnpm dev` | Dev server on port 5173. |
-| `pnpm build` | Typecheck (`tsc -b`) and production build to `dist/`. |
-| `pnpm preview` | Serve the production build on port 4173. |
-| `pnpm test` | Run all tests once (Vitest). |
-| `pnpm test:watch` | Tests in watch mode. |
-| `pnpm lint` | Lint with oxlint. |
+| Command               | What it does                                                                                 |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| `pnpm dev`            | Dev server on port 5175.                                                                     |
+| `pnpm build`          | Typecheck (`tsc -b`) and production build to `dist/`.                                        |
+| `pnpm preview`        | Serve the production build on port 4173.                                                     |
+| `pnpm test`           | Run all tests once (Vitest).                                                                 |
+| `pnpm test:watch`     | Tests in watch mode.                                                                         |
+| `pnpm lint`           | Lint with oxlint.                                                                            |
 | `pnpm fonts:snapshot` | Rebuild `src/data/fonts.json` from Google Fonts' public metadata. Needs network. No API key. |
 
 ## Project structure
@@ -143,25 +143,25 @@ src/
 
 ## Documentation
 
-| File | Read it for |
-| --- | --- |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the generator, locks, layout system, palette algorithm and exports work. |
-| [docs/DATA.md](docs/DATA.md) | Every dataset, how to edit it, and the font snapshot script. |
-| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Conventions, testing, step-by-step guides for common changes, troubleshooting. |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Where the build differs from the original requirements, and why. |
-| [docs/Frontend Roulette v1 — Requirements.md](docs/Frontend%20Roulette%20v1%20%E2%80%94%20Requirements.md) | The original v1 requirements and acceptance criteria. |
-| [docs/Frontend Roulette — Research.md](docs/Frontend%20Roulette%20%E2%80%94%20Research.md) | The research behind every dataset and rule, with sources. |
-| [CLAUDE.md](CLAUDE.md) | Short project rules for Claude Code sessions. |
+| File                                                                                                       | Read it for                                                                    |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)                                                               | How the generator, locks, layout system, palette algorithm and exports work.   |
+| [docs/DATA.md](docs/DATA.md)                                                                               | Every dataset, how to edit it, and the font snapshot script.                   |
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)                                                                 | Conventions, testing, step-by-step guides for common changes, troubleshooting. |
+| [docs/DECISIONS.md](docs/DECISIONS.md)                                                                     | Where the build differs from the original requirements, and why.               |
+| [docs/Frontend Roulette v1 — Requirements.md](docs/Frontend%20Roulette%20v1%20%E2%80%94%20Requirements.md) | The original v1 requirements and acceptance criteria.                          |
+| [docs/Frontend Roulette — Research.md](docs/Frontend%20Roulette%20%E2%80%94%20Research.md)                 | The research behind every dataset and rule, with sources.                      |
+| [CLAUDE.md](CLAUDE.md)                                                                                     | Short project rules for Claude Code sessions.                                  |
 
 ## Roadmap
 
-| Milestone | Scope | State |
-| --- | --- | --- |
-| **M1** Text brief | Seeded spin, client, goal, personality, twist, time box, Markdown copy | Done |
-| **M2** Color and type | Palette with the AA guarantee, font pairing with live preview | Done |
-| **M3** Wireframe | Shape primitives, procedural wireframe, 12-seed variety page | Done |
-| **M4** Control and memory | Locks, JSON and SVG download | Done |
-| | **Project log:** "Mark as done", log list, day counter, log JSON export/import | **Next** |
+| Milestone                   | Scope                                                                                                                             | State       |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| **M1** Text brief           | Seeded spin, client, goal, personality, twist, time box, Markdown copy                                                            | Done        |
+| **M2** Color and type       | Palette with the AA guarantee, font pairing with live preview                                                                     | Done        |
+| **M3** Wireframe            | Shape primitives, procedural wireframe, 12-seed variety page                                                                      | Done        |
+| **M4** Control and memory   | Locks, JSON and SVG download                                                                                                      | Done        |
+|                             | **Project log:** "Mark as done", log list, day counter, log JSON export/import                                                    | **Next**    |
 | **M5** Full data and tuning | Fill datasets to full size (about 200 niches), deferred layout operators (bleed and overlap, merge, side-rail axis), tune weights | Not started |
 
 v1 is "done" when a spin produces a complete brief in under a second, the same seed always gives the same brief, ten spins look clearly different side by side, every palette passes AA for text, and two weeks of real use need no new feature.

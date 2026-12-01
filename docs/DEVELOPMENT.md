@@ -14,14 +14,14 @@ pnpm install
 pnpm dev
 ```
 
-| Command | Use |
-| --- | --- |
-| `pnpm dev` | Dev server, <http://localhost:5173> (port is fixed; it fails rather than moving) |
-| `pnpm test` / `pnpm test:watch` | Vitest, once or watching |
-| `pnpm lint` | oxlint |
-| `pnpm build` | Typecheck and production build; prints bundle sizes |
-| `pnpm preview` | Serve `dist/` on <http://localhost:4173> |
-| `pnpm fonts:snapshot` | Rebuild the font list (needs network, no key) |
+| Command                         | Use                                                                              |
+| ------------------------------- | -------------------------------------------------------------------------------- |
+| `pnpm dev`                      | Dev server, <http://localhost:5175> (port is fixed; it fails rather than moving) |
+| `pnpm test` / `pnpm test:watch` | Vitest, once or watching                                                         |
+| `pnpm lint`                     | oxlint                                                                           |
+| `pnpm build`                    | Typecheck and production build; prints bundle sizes                              |
+| `pnpm preview`                  | Serve `dist/` on <http://localhost:4173>                                         |
+| `pnpm fonts:snapshot`           | Rebuild the font list (needs network, no key)                                    |
 
 Before every commit, all of these should be clean:
 
@@ -57,23 +57,23 @@ These are also in [CLAUDE.md](../CLAUDE.md), which Claude Code reads at the star
 
 ### Accessibility
 
-The app must meet **WCAG 2.2 AA**: keyboard-reachable controls, visible focus, a label on every toggle, announcements through `role="status"`, 44 px touch targets for primary controls, and color pairs verified for contrast. The app's own colors are checked with culori; the palette generator guarantees only text on background for the *briefs*.
+The app must meet **WCAG 2.2 AA**: keyboard-reachable controls, visible focus, a label on every toggle, announcements through `role="status"`, 44 px touch targets for primary controls, and color pairs verified for contrast. The app's own colors are checked with culori; the palette generator guarantees only text on background for the _briefs_.
 
 ## Testing
 
 Vitest, with tests next to the code (`*.test.ts`). Most tests run over **hundreds or thousands of seeds**, so they check properties (a rule always holds) rather than single examples.
 
-| File | Checks |
-| --- | --- |
-| `src/lib/prng.test.ts`, `seed.test.ts` | Determinism, golden values, seed and URL round trips |
-| `src/generator/generate.test.ts` | Completeness, locks, tone clash, twist data, URL locks |
-| `src/generator/palette.test.ts` | The AA guarantee over 1,000 seeds, hues, overrides |
-| `src/generator/type.test.ts` | Valid fonts and weights, strategies, popularity weighting |
-| `src/generator/layout/layout.test.ts` | Every wireframe rule over 1,000 seeds, variety coverage |
-| `src/data/data.test.ts` | Dataset counts, consistency, blocklist, variety in 2,000 seeds |
-| `src/lib/lockActions.test.ts` | Every dimension survives a spin through the URL |
-| `src/lib/markdown.test.ts`, `download.test.ts` | Export content and file names |
-| `src/lib/variety.test.ts` | The 12-seed variety proxy over 200 batches |
+| File                                           | Checks                                                         |
+| ---------------------------------------------- | -------------------------------------------------------------- |
+| `src/lib/prng.test.ts`, `seed.test.ts`         | Determinism, golden values, seed and URL round trips           |
+| `src/generator/generate.test.ts`               | Completeness, locks, tone clash, twist data, URL locks         |
+| `src/generator/palette.test.ts`                | The AA guarantee over 1,000 seeds, hues, overrides             |
+| `src/generator/type.test.ts`                   | Valid fonts and weights, strategies, popularity weighting      |
+| `src/generator/layout/layout.test.ts`          | Every wireframe rule over 1,000 seeds, variety coverage        |
+| `src/data/data.test.ts`                        | Dataset counts, consistency, blocklist, variety in 2,000 seeds |
+| `src/lib/lockActions.test.ts`                  | Every dimension survives a spin through the URL                |
+| `src/lib/markdown.test.ts`, `download.test.ts` | Export content and file names                                  |
+| `src/lib/variety.test.ts`                      | The 12-seed variety proxy over 200 batches                     |
 
 `src/generator/fixture.ts` is a tiny hand-made dataset used by generator tests that should not depend on the real data.
 
@@ -90,7 +90,7 @@ If a golden test fails and you did not mean to change output, you changed someth
 
 ### Checking variety by eye
 
-Open <http://localhost:5173/?dev=variety>: 12 wireframes side by side with a pass/fail check, plus *Next batch* and a seed-prefix box. Tuning the wireframe is done here. It is excluded from production builds.
+Open <http://localhost:5175/?dev=variety>: 12 wireframes side by side with a pass/fail check, plus _Next batch_ and a seed-prefix box. Tuning the wireframe is done here. It is excluded from production builds.
 
 ### Browser checks the tests cannot do
 
@@ -140,28 +140,28 @@ Constants live at the top of `palette.ts`, `type.ts` and `layout.json`. After ch
 
 `pnpm build` produces a static `dist/`. The `base` is relative (`./`), so it can be served from any path. Seed links are built from `window.location`, so they use whatever host serves the app. There is no server code. Hosting is not part of v1; when you want it, any static host works.
 
-`localStorage` (used by the planned project log) is **per origin**, so the log of `localhost:5173` is not visible on another host or port. The log's JSON export and import exist for that reason.
+`localStorage` (used by the planned project log) is **per origin**, so the log of `localhost:5175` is not visible on another host or port. The log's JSON export and import exist for that reason.
 
 The dev-only variety page is behind `import.meta.env.DEV`, so it is not in `dist/`. Check with `grep -c "Variety check" dist/assets/*.js`: it should print `0`.
 
 ## Troubleshooting
 
-| Problem | Cause and fix |
-| --- | --- |
-| `Found another Vite dev process for this project` | A dev server is already running. Use it, or stop it first. |
-| `Port 5173 is already in use` | The port is deliberately fixed (`strictPort`). Free the port instead of changing it. |
+| Problem                                                         | Cause and fix                                                                                                                                                            |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Found another Vite dev process for this project`               | A dev server is already running. Use it, or stop it first.                                                                                                               |
+| `Port 5175 is already in use`                                   | The port is deliberately fixed (`strictPort`). Free the port instead of changing it.                                                                                     |
 | The page has a horizontal scrollbar and content sits off-center | A wide child is stretching a grid column. The brief's grid uses `minmax(0, 1fr)` and the wireframe scrolls in its own box; keep wide children inside a scroll container. |
-| Fonts show as the fallback | The app needs network access to `fonts.googleapis.com`. Offline, the generic fallback family is used. |
-| `Copy failed` | The Clipboard API needs a secure context (`https:` or `localhost`) and permission. Some embedded browsers deny it. |
-| Golden snapshot tests fail | You changed something that affects existing seeds. See [Updating golden snapshots](#updating-golden-snapshots). |
-| `pnpm fonts:snapshot` fails with `Unexpected metadata shape` | Google changed the undocumented endpoint. The committed `fonts.json` still works; adapt `scripts/snapshot-fonts.mjs`. |
-| A twist test fails with an unknown override key | The key is missing from `OVERRIDE_KEYS`; see "Add a twist". |
+| Fonts show as the fallback                                      | The app needs network access to `fonts.googleapis.com`. Offline, the generic fallback family is used.                                                                    |
+| `Copy failed`                                                   | The Clipboard API needs a secure context (`https:` or `localhost`) and permission. Some embedded browsers deny it.                                                       |
+| Golden snapshot tests fail                                      | You changed something that affects existing seeds. See [Updating golden snapshots](#updating-golden-snapshots).                                                          |
+| `pnpm fonts:snapshot` fails with `Unexpected metadata shape`    | Google changed the undocumented endpoint. The committed `fonts.json` still works; adapt `scripts/snapshot-fonts.mjs`.                                                    |
+| A twist test fails with an unknown override key                 | The key is missing from `OVERRIDE_KEYS`; see "Add a twist".                                                                                                              |
 
 ## Project files that are not code
 
-| File | Purpose |
-| --- | --- |
-| `CLAUDE.md` | Rules for Claude Code sessions in this repo |
+| File                                  | Purpose                                                   |
+| ------------------------------------- | --------------------------------------------------------- |
+| `CLAUDE.md`                           | Rules for Claude Code sessions in this repo               |
 | `.agents/skills/`, `skills-lock.json` | The installed Modern Web Guidance skill and its lock file |
-| `.claude/launch.json` | Local preview configuration (ignored by git) |
-| `.oxlintrc.json` | Lint configuration |
+| `.claude/launch.json`                 | Local preview configuration (ignored by git)              |
+| `.oxlintrc.json`                      | Lint configuration                                        |

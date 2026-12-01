@@ -4,7 +4,7 @@ import { generate } from '../generator/generate'
 import { briefToMarkdown } from './markdown'
 import { withSeed } from './seed'
 
-const link = 'http://localhost:5173/?seed=abc'
+const link = 'http://localhost:5175/?seed=abc'
 
 describe('briefToMarkdown', () => {
   it('includes the key facts and the raw seed for many seeds', () => {
