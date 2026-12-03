@@ -138,7 +138,7 @@ Constants live at the top of `palette.ts`, `type.ts` and `layout.json`. After ch
 
 ## Production build and hosting
 
-`pnpm build` produces a static `dist/`. The `base` is relative (`./`), so it can be served from any path. Seed links are built from `window.location`, so they use whatever host serves the app. There is no server code. Hosting is not part of v1; when you want it, any static host works.
+`pnpm build` produces a static `dist/`. The `base` is relative (`./`), so it can be served from any path. Seed links are built from `window.location`, so they use whatever host serves the app. There is no server code. Hosting on Cloudflare is described in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 `localStorage` (used by the planned project log) is **per origin**, so the log of `localhost:5175` is not visible on another host or port. The log's JSON export and import exist for that reason.
 

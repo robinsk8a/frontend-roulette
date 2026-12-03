@@ -149,6 +149,7 @@ src/
 | [docs/DATA.md](docs/DATA.md)                                                                               | Every dataset, how to edit it, and the font snapshot script.                   |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)                                                                 | Conventions, testing, step-by-step guides for common changes, troubleshooting. |
 | [docs/DECISIONS.md](docs/DECISIONS.md)                                                                     | Where the build differs from the original requirements, and why.               |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Hosting on Cloudflare: what the repo provides, deploy steps, headers and custom domain. |
 | [docs/Frontend Roulette v1 — Requirements.md](docs/Frontend%20Roulette%20v1%20%E2%80%94%20Requirements.md) | The original v1 requirements and acceptance criteria.                          |
 | [docs/Frontend Roulette — Research.md](docs/Frontend%20Roulette%20%E2%80%94%20Research.md)                 | The research behind every dataset and rule, with sources.                      |
 | [CLAUDE.md](CLAUDE.md)                                                                                     | Short project rules for Claude Code sessions.                                  |
@@ -166,4 +167,4 @@ src/
 
 v1 is "done" when a spin produces a complete brief in under a second, the same seed always gives the same brief, ten spins look clearly different side by side, every palette passes AA for text, and two weeks of real use need no new feature.
 
-**Deliberately out of v1:** backend or accounts, AI-written copy, other decks (animation, backend, database), code export, responsive or mobile wireframes, wireframe editing, settings screens, hosting.
+**Deliberately out of v1:** backend or accounts, AI-written copy, other decks (animation, backend, database), code export, responsive or mobile wireframes, wireframe editing, settings screens.

@@ -23,7 +23,7 @@ Dates are 2026-11-28 to 2026-11-30.
 | **Break operators** | Seven | **Four**: drop hero, reorder, repeat, invert density | Bleed-and-overlap, merge and side-rail axis swap are deferred to M5. Until bleed exists, overlap is never allowed. |
 | **Variety check** | "10 spins look clearly different" | A measurable proxy: at least 6 archetype+grid pairs, 5 distinct leads, at most 2 neighbouring repeats | "No two neighbours share a hero" cannot hold with independent seeds (a clean run is about 1 batch in 5). 93% of random batches pass. |
 | **Difficulty** | "Optional difficulty pick" listed under settings | Not built | The decisions table already said not in v1. |
-| **Hosting** | Localhost only | Localhost only; the build is host-ready (relative base, static output) | Hosting comes after the testing phase. |
+| **Hosting** | Localhost only | Cloudflare Workers static assets at `roulette.robinsk8a.com`, uploaded by hand. See [DEPLOYMENT.md](DEPLOYMENT.md) | The testing phase on localhost is over. |
 
 ## Added beyond the requirements
 
@@ -53,4 +53,3 @@ Dates are 2026-11-28 to 2026-11-30.
 - **The twist list:** edit it after real use; it is a data file.
 - **Niches:** M1 shipped 40; the 200-niche set is M5 and the most valuable thing to hand-write.
 - **Tone words:** the 37 were written from memory of the NN/g list. Verify them against the article.
-- **Hosting:** to be decided after testing.

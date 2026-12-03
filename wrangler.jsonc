@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers static assets: serves the Vite build in ./dist. No Worker code.
+  // Deploy: pnpm build && pnpm dlx wrangler deploy   (see docs/DEPLOYMENT.md)
+  "name": "frontend-roulette",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
